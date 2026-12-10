@@ -6,7 +6,7 @@
 
 ///|
 /// The version printed by `--version`.
-pub let version : String = "0.2.1"
+pub let version : String = "0.2.2"
 
 ///|
 /// The result of a command line invocation.
