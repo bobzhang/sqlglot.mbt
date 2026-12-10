@@ -262,7 +262,7 @@ pub extend DType with Hash::{hash, hash_combine}
 
 ///|
 #deprecated
-pub extend DType with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend DType with Compare::{lt, le, ge, compare, gt}
 
 ///|
 #deprecated
@@ -286,4 +286,4 @@ pub extend TokenType with Hash::{hash, hash_combine}
 
 ///|
 #deprecated
-pub extend TokenType with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend TokenType with Compare::{lt, le, ge, compare, gt}

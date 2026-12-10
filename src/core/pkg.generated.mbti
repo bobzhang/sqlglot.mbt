@@ -948,6 +948,10 @@ pub fn DType::compare(Self, Self) -> Int32
 #deprecated
 pub fn DType::equal(Self, Self) -> Bool
 #deprecated
+pub fn DType::ge(Self, Self) -> Bool
+#deprecated
+pub fn DType::gt(Self, Self) -> Bool
+#deprecated
 pub fn DType::hash(Self) -> Int32
 #deprecated
 pub fn DType::hash_combine(Self, Hasher) -> Unit
@@ -957,17 +961,13 @@ pub fn DType::into_expr(Self) -> Expr
 pub fn DType::into_py(Self) -> PyObj
 #deprecated
 pub fn DType::into_value(Self) -> Value?
+#deprecated
+pub fn DType::le(Self, Self) -> Bool
+#deprecated
+pub fn DType::lt(Self, Self) -> Bool
 pub fn DType::name(Self) -> String
 #deprecated
 pub fn DType::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn DType::op_ge(Self, Self) -> Bool
-#deprecated
-pub fn DType::op_gt(Self, Self) -> Bool
-#deprecated
-pub fn DType::op_le(Self, Self) -> Bool
-#deprecated
-pub fn DType::op_lt(Self, Self) -> Bool
 #deprecated
 pub fn DType::output(Self, &Logger) -> Unit
 #deprecated
@@ -4571,21 +4571,21 @@ pub fn TokenType::compare(Self, Self) -> Int32
 #deprecated
 pub fn TokenType::equal(Self, Self) -> Bool
 #deprecated
+pub fn TokenType::ge(Self, Self) -> Bool
+#deprecated
+pub fn TokenType::gt(Self, Self) -> Bool
+#deprecated
 pub fn TokenType::hash(Self) -> Int32
 #deprecated
 pub fn TokenType::hash_combine(Self, Hasher) -> Unit
 pub fn TokenType::id(Self) -> Int32
+#deprecated
+pub fn TokenType::le(Self, Self) -> Bool
+#deprecated
+pub fn TokenType::lt(Self, Self) -> Bool
 pub fn TokenType::name(Self) -> String
 #deprecated
 pub fn TokenType::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::op_ge(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::op_gt(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::op_le(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::op_lt(Self, Self) -> Bool
 #deprecated
 pub fn TokenType::output(Self, &Logger) -> Unit
 pub fn TokenType::to_string(Self) -> String
