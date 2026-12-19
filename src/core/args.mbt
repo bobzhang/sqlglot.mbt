@@ -8,10 +8,10 @@
 /// keys and values in two small parallel arrays and looks keys up linearly. That
 /// takes far less memory per node than a hash map, which matters for large queries:
 /// every AST node owns one of these.
-pub struct Args {
-  priv mut keys : FixedArray[String]
-  priv mut vals : FixedArray[Value]
-  priv mut len : Int32
+struct Args {
+  mut keys : FixedArray[String]
+  mut vals : FixedArray[Value]
+  mut len : Int32
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/sqlglot/core"
 
 import {
@@ -788,9 +788,7 @@ pub fn SqlglotError::to_string(Self) -> String
 pub impl Show for SqlglotError
 
 // Types and methods
-pub struct Args {
-  // private fields
-}
+type Args
 #alias("_[_]")
 pub fn Args::at(Self, String) -> Value
 pub fn Args::clear(Self) -> Unit
