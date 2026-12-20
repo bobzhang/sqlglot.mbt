@@ -7,7 +7,7 @@ pub fn normalize(
   dnf~ : Bool = false,
   max_distance~ : Int32 = 128,
 ) -> @core.Expr raise @core.SqlglotError {
-  let simplifier = Simplifier::new(annotate_new_expressions=false)
+  let simplifier = Simplifier(annotate_new_expressions=false)
   let mut expression = expression
   let nodes = expression.walk(prune=e => e.kind.is_a(Connector)).collect()
   for node in nodes {
@@ -74,7 +74,7 @@ pub fn normalized(expression : @core.Expr, dnf~ : Bool = false) -> Bool {
     (Or, And)
   }
   // (one memoized upward search for all the connectors of a long chain)
-  let ancestors = AncestorCache::new([ancestor])
+  let ancestors = AncestorCache([ancestor])
   !find_all_in_scope(expression, [root]).any(connector => {
     ancestors.find(connector) is Some(_)
   })

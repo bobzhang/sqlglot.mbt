@@ -22,7 +22,7 @@ let empty_vals : FixedArray[Value] = []
 
 ///|
 /// Creates an empty argument map with room for `capacity` arguments.
-pub fn Args::new(capacity~ : Int32 = 0) -> Args {
+pub fn Args::Args(capacity~ : Int32 = 0) -> Args {
   if capacity <= 0 {
     { keys: empty_keys, vals: empty_vals, len: 0, }
   } else {
@@ -36,7 +36,7 @@ pub fn Args::new(capacity~ : Int32 = 0) -> Args {
 
 ///|
 pub fn Args::from_array(pairs : ArrayView[(String, Value)]) -> Args {
-  let a = Args::new(capacity=pairs.length())
+  let a = Args(capacity=pairs.length())
   for kv in pairs {
     a.set(kv.0, kv.1)
   }
@@ -45,7 +45,7 @@ pub fn Args::from_array(pairs : ArrayView[(String, Value)]) -> Args {
 
 ///|
 pub fn Args::from_iter(pairs : Iter[(String, Value)]) -> Args {
-  let a = Args::new()
+  let a = Args()
   for kv in pairs {
     a.set(kv.0, kv.1)
   }
@@ -54,7 +54,7 @@ pub fn Args::from_iter(pairs : Iter[(String, Value)]) -> Args {
 
 ///|
 pub fn Args::from_map(m : Map[String, Value]) -> Args {
-  let a = Args::new(capacity=m.length())
+  let a = Args(capacity=m.length())
   for k, v in m {
     a.set(k, v)
   }
@@ -151,7 +151,7 @@ pub fn Args::remove(self : Args, key : String) -> Unit {
 
 ///|
 pub fn Args::copy(self : Args) -> Args {
-  let a = Args::new(capacity=self.len)
+  let a = Args(capacity=self.len)
   for i in 0..<self.len {
     a.keys[i] = self.keys[i]
     a.vals[i] = self.vals[i]

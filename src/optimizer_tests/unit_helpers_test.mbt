@@ -33,7 +33,7 @@ fn mapping_schema(
   json : String,
   dialect? : String,
 ) -> @optimizer.MappingSchema raise @core.SqlglotError {
-  @optimizer.MappingSchema::new(
+  @optimizer.MappingSchema(
     schema=@optimizer.schema_from_json_string(json),
     dialect?=dialect_of(dialect),
   )

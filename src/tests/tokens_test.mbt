@@ -7,7 +7,7 @@ test "tokenizer matches python on identity fixtures" {
     let sql = token_fixtures[i]
     let expected = token_fixtures[i + 1]
     i += 2
-    let tokens = @core.Tokenizer::new(settings).tokenize(sql) catch {
+    let tokens = @core.Tokenizer(settings).tokenize(sql) catch {
       e => {
         failures += 1
         println("ERR \{sql}: \{e}")

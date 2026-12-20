@@ -136,6 +136,7 @@ pub struct Context {
   env : Map[String, Value]
   mut scope : Value
 }
+pub fn Context::Context(Array[(String?, Table)], env? : Map[String, Value], outer? : Map[String?, Reader]) -> Self
 pub fn Context::add_columns(Self, Array[String]) -> Unit
 pub fn Context::columns(Self) -> Array[String] raise PyException
 pub fn Context::contains(Self, String?) -> Bool
@@ -143,7 +144,6 @@ pub fn Context::each(Self, (RowReader) -> Unit raise) -> Unit raise
 pub fn Context::eval(Self, Code) -> Value raise
 pub fn Context::eval_tuple(Self, Array[Code]) -> Array[Value] raise
 pub fn Context::get_table(Self, String?) -> Table raise PyException
-pub fn Context::new(Array[(String?, Table)], env? : Map[String, Value], outer? : Map[String?, Reader]) -> Self
 pub fn Context::set_index(Self, Int32) -> Unit raise PyException
 pub fn Context::set_range(Self, Int32, Int32) -> Unit
 pub fn Context::set_row(Self, Array[Value]) -> Unit
@@ -213,10 +213,10 @@ pub struct PythonExecutor {
   tables : Tables
   // private fields
 }
+pub fn PythonExecutor::PythonExecutor(env? : Map[String, Value], tables? : Tables) -> Self raise @core.SqlglotError
 pub fn PythonExecutor::context(Self, Array[(String?, Table)]) -> Context
 pub fn PythonExecutor::execute(Self, @planner.Plan, outer_scope? : Map[String?, Reader]) -> Table raise
 pub fn PythonExecutor::generate(Self, @core.Expr?) -> Code? raise
-pub fn PythonExecutor::new(env? : Map[String, Value], tables? : Tables) -> Self raise @core.SqlglotError
 pub fn PythonExecutor::subquery_cache_sizes(Self) -> Array[Int32]
 
 pub struct RangeReader {
@@ -237,8 +237,8 @@ pub struct RowReader {
   columns : Map[String, Int32]
   mut row : Array[Value]
 }
+pub fn RowReader::RowReader(columns? : Array[String], column_range? : (Int32, Int32)) -> Self
 pub fn RowReader::get(Self, String) -> Value raise PyException
-pub fn RowReader::new(columns? : Array[String], column_range? : (Int32, Int32)) -> Self
 
 pub struct Table {
   mut columns : Array[String]
@@ -247,11 +247,11 @@ pub struct Table {
   mut rows : Array[Array[Value]]
   range_reader : RangeReader
 }
+pub fn Table::Table(columns? : Array[String], rows? : Array[Array[Value]], column_range? : (Int32, Int32)) -> Self
 pub fn Table::add_columns(Self, Array[String]) -> Unit
 pub fn Table::append(Self, Array[Value]) -> Unit raise PyException
 pub fn Table::get_row(Self, Int32) -> RowReader raise PyException
 pub fn Table::length(Self) -> Int32
-pub fn Table::new(columns? : Array[String], rows? : Array[Array[Value]], column_range? : (Int32, Int32)) -> Self
 #deprecated
 pub fn Table::output(Self, &Logger) -> Unit
 pub fn Table::pop(Self) -> Unit
@@ -276,10 +276,10 @@ pub struct Tables {
   mapping : Map[String, TableData]
   supported_table_args : Array[String]
 }
+pub fn Tables::Tables(Map[String, TableData]) -> Self raise @core.SqlglotError
 pub fn Tables::find(Self, @core.Expr, raise_on_missing? : Bool) -> Table? raise @core.SqlglotError
 pub fn Tables::flatten(Self) -> Array[Array[String]]
 pub fn Tables::get(Self, Array[String]) -> Table?
-pub fn Tables::new(Map[String, TableData]) -> Self raise @core.SqlglotError
 
 pub(all) enum Value {
   Null

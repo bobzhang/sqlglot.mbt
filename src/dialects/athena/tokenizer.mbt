@@ -15,7 +15,7 @@ fn tokenize(
   let tokens = d.tokenize_base(sql)
   if tokenize_as_hive(tokens) {
     return [
-      @core.Token::new(HIVE_TOKEN_STREAM, ""),
+      @core.Token(HIVE_TOKEN_STREAM, ""),
       ..athena_hive_dialect().tokenize(sql),
     ]
   }

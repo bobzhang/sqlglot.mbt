@@ -7,7 +7,7 @@ fn schema_of(j : Json) -> @optimizer.MappingSchema raise {
   guard @optimizer.SchemaNode::from_json(j) is Dict(m) else {
     fail("schema must be an object")
   }
-  @optimizer.MappingSchema::new(schema=m)
+  @optimizer.MappingSchema(schema=m)
 }
 
 ///|

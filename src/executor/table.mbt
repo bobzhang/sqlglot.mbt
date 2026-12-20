@@ -39,7 +39,7 @@ fn range_contains(r : (Int32, Int32)?, i : Int32) -> Bool {
 }
 
 ///|
-pub fn RowReader::new(
+pub fn RowReader::RowReader(
   columns? : Array[String],
   column_range? : (Int32, Int32),
 ) -> RowReader {
@@ -106,7 +106,7 @@ pub fn Reader::get(self : Reader, column : String) -> Value raise PyException {
 
 ///|
 /// Creates a table. `rows` is shared (not copied), as in Python, unless empty.
-pub fn Table::new(
+pub fn Table::Table(
   columns~ : Array[String] = [],
   rows~ : Array[Row] = [],
   column_range? : (Int32, Int32),
@@ -119,7 +119,7 @@ pub fn Table::new(
   let t = {
     columns,
     column_range,
-    reader: RowReader::new(columns~, column_range?),
+    reader: RowReader(columns~, column_range?),
     rows: if rows.is_empty() {
       []
     } else {
@@ -141,10 +141,7 @@ pub fn Table::add_columns(self : Table, columns : Array[String]) -> Unit {
       }
     None => ()
   }
-  self.reader = RowReader::new(
-    columns=self.columns,
-    column_range?=self.column_range,
-  )
+  self.reader = RowReader(columns=self.columns, column_range?=self.column_range)
 }
 
 ///|
@@ -266,7 +263,7 @@ fn data_depth(d : Map[String, TableData]) -> Int32 {
 let table_parts : Array[String] = ["this", "db", "catalog"]
 
 ///|
-pub fn Tables::new(
+pub fn Tables::Tables(
   mapping : Map[String, TableData],
 ) -> Tables raise @core.SqlglotError {
   let args = if mapping.is_empty() {
@@ -395,7 +392,7 @@ pub fn ensure_tables(
   d : Map[String, TableData]?,
   dialect? : @core.Dialect,
 ) -> Tables raise @core.SqlglotError {
-  Tables::new(ensure_tables_map(d.unwrap_or({}), dialect))
+  Tables(ensure_tables_map(d.unwrap_or({}), dialect))
 }
 
 ///|
@@ -446,7 +443,7 @@ fn ensure_tables_map(
             found
           })
         })
-        result[table_name] = Tbl(Table::new(columns=column_names, rows~))
+        result[table_name] = Tbl(Table(columns=column_names, rows~))
       }
       Nested(_) => result[table_name] = v
     }

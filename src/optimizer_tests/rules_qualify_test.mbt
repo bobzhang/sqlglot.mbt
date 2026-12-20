@@ -49,7 +49,7 @@ test "optimizer qualify_columns__with_invisible" {
           }
         _ => ()
       }
-      let schema = @optimizer.MappingSchema::new(
+      let schema = @optimizer.MappingSchema(
         schema=@optimizer.schema_from_json_string(test_schema_json),
         visible~,
         dialect?=c.dialect,

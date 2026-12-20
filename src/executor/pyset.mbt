@@ -58,7 +58,7 @@ priv struct SetSim {
 }
 
 ///|
-fn SetSim::new() -> SetSim {
+fn SetSim::SetSim() -> SetSim {
   {
     keys: [],
     key_ids: [],
@@ -159,7 +159,7 @@ fn SetSim::items(self : SetSim) -> Array[Value] {
 /// Builds a simulated set from values (Python `set(iterable)`), or `None` when a hash
 /// is not deterministic.
 fn SetSim::from_values(values : Array[Value]) -> SetSim? raise PyException {
-  let s = SetSim::new()
+  let s = SetSim()
   for v in values {
     let id = hash_key(v)
     guard cpython_hash(v) is Some(h) else { return None }
@@ -246,7 +246,7 @@ pub fn py_set_union(
   match (SetSim::from_values(a), SetSim::from_values(b)) {
     (Some(sa), Some(sb)) => {
       // set_copy(sa) is a merge into an empty set, then the union merges sb
-      let result = SetSim::new()
+      let result = SetSim()
       result.merge(sa)
       result.merge(sb)
       result.items()

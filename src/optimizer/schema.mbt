@@ -175,7 +175,7 @@ priv struct PartTrie {
 }
 
 ///|
-fn PartTrie::new() -> PartTrie {
+fn PartTrie::PartTrie() -> PartTrie {
   { children: {}, terminal: false, }
 }
 
@@ -186,7 +186,7 @@ fn PartTrie::add(self : PartTrie, key : ArrayView[String]) -> Unit {
     current = match current.children.get(part) {
       Some(t) => t
       None => {
-        let t = PartTrie::new()
+        let t = PartTrie()
         current.children[part] = t
         t
       }
@@ -236,7 +236,7 @@ fn PartTrie::flatten(self : PartTrie) -> Array[Array[String]] {
 
 ///|
 fn trie_from_mapping(m : Map[String, SchemaNode], depth : Int32) -> PartTrie {
-  let trie = PartTrie::new()
+  let trie = PartTrie()
   for t in flatten_schema(m, depth~) {
     let r = t.copy()
     r.rev_in_place()
@@ -283,7 +283,7 @@ pub fn MappingSchema::find_cache_size(self : MappingSchema) -> Int32 {
 ///
 /// `schema` is a mapping in one of the forms `{table: {col: type}}`,
 /// `{db: {table: {col: type}}}` or `{catalog: {db: {table: {col: type}}}}`.
-pub fn MappingSchema::new(
+pub fn MappingSchema::MappingSchema(
   schema~ : Map[String, SchemaNode] = {},
   visible~ : Map[String, SchemaNode] = {},
   dialect? : @core.Dialect,
@@ -296,9 +296,9 @@ pub fn MappingSchema::new(
   }
   let s : MappingSchema = {
     mapping: {},
-    mapping_trie: PartTrie::new(),
+    mapping_trie: PartTrie(),
     udf_mapping: {},
-    udf_trie: PartTrie::new(),
+    udf_trie: PartTrie(),
     visible,
     normalize,
     dialect,
@@ -327,8 +327,8 @@ pub fn ensure_schema(
     Some(s) => s
     None =>
       match mapping {
-        Some(m) => MappingSchema::new(schema=m, dialect?)
-        None => MappingSchema::new(dialect?)
+        Some(m) => MappingSchema(schema=m, dialect?)
+        None => MappingSchema(dialect?)
       }
   }
 }
@@ -339,7 +339,7 @@ pub fn MappingSchema::copy(
   self : MappingSchema,
   schema? : Map[String, SchemaNode],
 ) -> MappingSchema raise @core.SqlglotError {
-  MappingSchema::new(
+  MappingSchema(
     schema=match schema {
       Some(s) => s
       None => self.mapping.copy()

@@ -63,7 +63,7 @@ pub struct Step {
 let step_counter : Ref[Int32] = Ref(0)
 
 ///|
-fn Step::new(
+fn Step::Step(
   kind : StepKind,
   op? : @core.Kind,
   left~ : String = "",
@@ -256,7 +256,7 @@ pub struct Plan {
 }
 
 ///|
-pub fn Plan::new(expression : @core.Expr) -> Plan raise @core.SqlglotError {
+pub fn Plan::Plan(expression : @core.Expr) -> Plan raise @core.SqlglotError {
   let expression = expression.copy()
   let ctes = expression.arg("with_").map(w => w.copy())
   { expression, ctes, root: step_from_expression(expression, {}), }
@@ -326,7 +326,7 @@ pub fn step_from_expression(
       if expression.kind.is_a(SetOperation) {
         set_operation_from_expression(expression, ctes)
       } else {
-        Step::new(Scan)
+        Step(Scan)
       }
   }
   match expression.get("joins") {
@@ -405,7 +405,7 @@ pub fn step_from_expression(
   let group = expression.arg("group")
   let mut aggregate : Step? = None
   if group is Some(_) || !aggregations.is_empty() {
-    let agg = Step::new(Aggregate)
+    let agg = Step(Aggregate)
     agg.agg_source = step.name
     agg.name = step.name
     match expression.arg("having") {
@@ -475,7 +475,7 @@ pub fn step_from_expression(
   }
   let mut distinct : Step? = None
   if expression.kind.is_a(Select) && expression.has("distinct") {
-    let d = Step::new(Aggregate)
+    let d = Step(Aggregate)
     d.agg_source = step.name
     d.name = step.name
     let source_exprs = if projections.is_empty() {
@@ -576,7 +576,7 @@ pub fn step_from_expression(
           }
         None => ()
       }
-      let sort = Step::new(Sort)
+      let sort = Step(Sort)
       sort.name = step.name
       sort.key = order.expressions()
       sort.add_dependency(step)
@@ -615,7 +615,7 @@ fn scan_from_expression(
     step.name = Some(alias_)
     return step
   }
-  let step = Step::new(Scan)
+  let step = Step(Scan)
   step.name = Some(alias_)
   step.source = Some(expression)
   match ctes.get(expression.name()) {
@@ -630,7 +630,7 @@ fn join_from_joins(
   joins : Array[@core.Expr],
   ctes : Map[String, Step],
 ) -> Step raise @core.SqlglotError {
-  let step = Step::new(Join)
+  let step = Step(Join)
   for join in joins {
     let (source_key, join_key, condition) = @optimizer.join_condition(join)
     let name = join.alias_or_name()
@@ -668,7 +668,7 @@ fn set_operation_from_expression(
   if right.name.unwrap_or("") == "" {
     right.name = Some("right")
   }
-  let step = Step::new(
+  let step = Step(
     SetOperation,
     op=expression.kind,
     left=left.name.unwrap(),

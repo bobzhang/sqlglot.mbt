@@ -55,7 +55,7 @@ pub fn eliminate_subqueries(
     None => return expression
   }
   let state : CteState = {
-    existing_keys: ExprSet::new(),
+    existing_keys: ExprSet(),
     existing_names: [],
     taken: {},
   }

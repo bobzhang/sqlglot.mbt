@@ -505,7 +505,7 @@ fn parse_date_part(p : @core.Parser) -> @core.Expr? raise @core.SqlglotError {
   }
   guard this is Some(t) else { return None }
   // Handle both syntaxes: DATE_PART(part, expr) and DATE_PART(part FROM expr)
-  let expression = if p.match_set(@core.TokenSet::new([FROM, COMMA])) {
+  let expression = if p.match_set(@core.TokenSet([FROM, COMMA])) {
     p.parse_bitwise()
   } else {
     None
@@ -821,10 +821,7 @@ fn parse_location_path(p : @core.Parser) -> @core.Expr {
   // can be joined in a query with a comma separator, as well as closing paren
   // in case of subqueries
   while p.is_connected() &&
-        !p.match_set(
-          @core.TokenSet::new([COMMA, L_PAREN, R_PAREN]),
-          advance=false,
-        ) {
+        !p.match_set(@core.TokenSet([COMMA, L_PAREN, R_PAREN]), advance=false) {
     p.advance_any(ignore_reserved=true) |> ignore
   }
   @core.var_(p.find_sql(start, p.prev))

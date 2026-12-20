@@ -127,7 +127,7 @@ test "TestTSQL.test_unpivot_value_column_comes_first" {
         "SELECT * FROM t UNPIVOT(revenue FOR month IN (jan, feb)) AS u",
         read=dialect,
       ),
-      schema=@optimizer.MappingSchema::new(
+      schema=@optimizer.MappingSchema(
         schema=@optimizer.schema_from_json_string(schema_json),
         dialect=d,
       ),

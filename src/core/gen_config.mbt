@@ -725,7 +725,7 @@ pub fn ParserConfig::copy(self : ParserConfig) -> ParserConfig {
 ///|
 pub fn base_parser_config() -> ParserConfig {
   {
-    add_constraint_tokens: TokenSet::new([
+    add_constraint_tokens: TokenSet([
       TokenType::CONSTRAINT,
       TokenType::FOREIGN_KEY,
       TokenType::INDEX,
@@ -735,11 +735,11 @@ pub fn base_parser_config() -> ParserConfig {
     ]),
     add_join_on_true: false,
     adjacent_strings_cannot_be_connected: false,
-    aggregate_type_tokens: TokenSet::new([
+    aggregate_type_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::SIMPLEAGGREGATEFUNCTION,
     ]),
-    alias_tokens: TokenSet::new([
+    alias_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -999,7 +999,7 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::XML,
       TokenType::YEAR,
     ]),
-    alterables: TokenSet::new([
+    alterables: TokenSet([
       TokenType::INDEX,
       TokenType::SESSION,
       TokenType::TABLE,
@@ -1022,19 +1022,16 @@ pub fn base_parser_config() -> ParserConfig {
       (TokenType::CARET, Kind::BitwiseXor),
       (TokenType::PIPE, Kind::BitwiseOr),
     ]),
-    brackets: TokenSet::new([TokenType::L_BRACE, TokenType::L_BRACKET]),
+    brackets: TokenSet([TokenType::L_BRACE, TokenType::L_BRACKET]),
     cast_actions: Map::from_array([
       ("RENAME", [["FIELDS"]]),
       ("ADD", [["FIELDS"]]),
     ]),
-    cast_column_operators: TokenSet::new([
-      TokenType::DCOLON,
-      TokenType::DOTCOLON,
-    ]),
+    cast_column_operators: TokenSet([TokenType::DCOLON, TokenType::DOTCOLON]),
     clone_keywords: @set.Set::from_array(["CLONE", "COPY"]),
     colon_chain_is_single_extract: true,
     colon_is_variant_extract: false,
-    colon_placeholder_tokens: TokenSet::new([
+    colon_placeholder_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -1294,14 +1291,14 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::XML,
       TokenType::YEAR,
     ]),
-    column_postfix_tokens: TokenSet::new([
+    column_postfix_tokens: TokenSet([
       TokenType::COLON,
       TokenType::JOIN_MARKER,
       TokenType::L_BRACE,
       TokenType::L_BRACKET,
       TokenType::L_PAREN,
     ]),
-    comment_table_alias_tokens: TokenSet::new([
+    comment_table_alias_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -1570,7 +1567,7 @@ pub fn base_parser_config() -> ParserConfig {
     copy_into_varlen_options: @set.Set::from_array([
       "COPY_OPTIONS", "CREDENTIAL", "FILE_FORMAT", "FORMAT_OPTIONS",
     ]),
-    creatables: TokenSet::new([
+    creatables: TokenSet([
       TokenType::COLUMN,
       TokenType::CONSTRAINT,
       TokenType::DATABASE,
@@ -1615,7 +1612,7 @@ pub fn base_parser_config() -> ParserConfig {
       ("NOSCALE", []),
       ("NOSHARD", []),
     ]),
-    db_creatables: TokenSet::new([
+    db_creatables: TokenSet([
       TokenType::DATABASE,
       TokenType::DICTIONARY,
       TokenType::FILE_FORMAT,
@@ -1634,7 +1631,7 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::VIEW,
       TokenType::WAREHOUSE,
     ]),
-    ddl_select_tokens: TokenSet::new([
+    ddl_select_tokens: TokenSet([
       TokenType::L_PAREN,
       TokenType::SELECT,
       TokenType::WITH,
@@ -1644,8 +1641,8 @@ pub fn base_parser_config() -> ParserConfig {
       "ANALYZE", "EXTENDED", "FORMATTED", "HISTORY",
     ]),
     disjunction: Map::from_array([(TokenType::OR, Kind::Or)]),
-    distinct_tokens: TokenSet::new([TokenType::DISTINCT]),
-    enum_type_tokens: TokenSet::new([
+    distinct_tokens: TokenSet([TokenType::DISTINCT]),
+    enum_type_tokens: TokenSet([
       TokenType::DYNAMIC,
       TokenType::ENUM,
       TokenType::ENUM16,
@@ -1670,7 +1667,7 @@ pub fn base_parser_config() -> ParserConfig {
       (TokenType::SLASH, Kind::Div),
       (TokenType::STAR, Kind::Mul),
     ]),
-    fetch_tokens: TokenSet::new([
+    fetch_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -1928,7 +1925,7 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::YEAR,
     ]),
     functions_with_aliased_args: @set.Set::from_array(["STRUCT"]),
-    func_tokens: TokenSet::new([
+    func_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANY,
@@ -2110,9 +2107,9 @@ pub fn base_parser_config() -> ParserConfig {
       "OFFSET", "STATEMENT", "STREAM", "TIMESTAMP", "VERSION",
     ]),
     historical_data_prefix: @set.Set::from_array(["AT", "BEFORE", "END"]),
-    identifier_tokens: TokenSet::new([TokenType::IDENTIFIER, TokenType::VAR]),
+    identifier_tokens: TokenSet([TokenType::IDENTIFIER, TokenType::VAR]),
     identify_pivot_strings: false,
-    id_var_tokens: TokenSet::new([
+    id_var_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -2375,7 +2372,7 @@ pub fn base_parser_config() -> ParserConfig {
       "ABORT", "FAIL", "IGNORE", "REPLACE", "ROLLBACK",
     ]),
     interval_spans: true,
-    invalid_func_name_tokens: TokenSet::new([
+    invalid_func_name_tokens: TokenSet([
       TokenType::IDENTIFIER,
       TokenType::STRING,
     ]),
@@ -2387,7 +2384,7 @@ pub fn base_parser_config() -> ParserConfig {
     ]),
     joins_have_equal_precedence: false,
     join_hints: @set.Set::from_array([]),
-    join_kinds: TokenSet::new([
+    join_kinds: TokenSet([
       TokenType::ANTI,
       TokenType::CROSS,
       TokenType::INNER,
@@ -2395,19 +2392,15 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::SEMI,
       TokenType::STRAIGHT_JOIN,
     ]),
-    join_methods: TokenSet::new([
+    join_methods: TokenSet([
       TokenType::ASOF,
       TokenType::NATURAL,
       TokenType::POSITIONAL,
     ]),
-    join_sides: TokenSet::new([
-      TokenType::FULL,
-      TokenType::LEFT,
-      TokenType::RIGHT,
-    ]),
+    join_sides: TokenSet([TokenType::FULL, TokenType::LEFT, TokenType::RIGHT]),
     json_arrows_require_json_type: false,
     json_extract_requires_json_expression: false,
-    json_key_value_separator_tokens: TokenSet::new([
+    json_key_value_separator_tokens: TokenSet([
       TokenType::COLON,
       TokenType::COMMA,
       TokenType::IS,
@@ -2427,12 +2420,12 @@ pub fn base_parser_config() -> ParserConfig {
       Kind::PropertyEQ,
       Kind::Slice,
     ],
-    lambda_arg_terminators: TokenSet::new([TokenType::COMMA, TokenType::R_PAREN]),
+    lambda_arg_terminators: TokenSet([TokenType::COMMA, TokenType::R_PAREN]),
     log_defaults_to_ln: false,
     map_keys_are_arbitrary_expressions: false,
     modifiables: [Kind::Query, Kind::Table, Kind::TableFromRows, Kind::Values],
     modifiers_attached_to_set_op: true,
-    nested_type_tokens: TokenSet::new([
+    nested_type_tokens: TokenSet([
       TokenType::ARRAY,
       TokenType::LIST,
       TokenType::LOWCARDINALITY,
@@ -2466,22 +2459,22 @@ pub fn base_parser_config() -> ParserConfig {
     ]),
     operation_modifiers: @set.Set::from_array([]),
     optional_alias_token_cte: true,
-    optype_follow_tokens: TokenSet::new([TokenType::COMMA, TokenType::R_PAREN]),
+    optype_follow_tokens: TokenSet([TokenType::COMMA, TokenType::R_PAREN]),
     partition_keywords: @set.Set::from_array(["PARTITION", "SUBPARTITION"]),
     pivot_column_naming: "agg_name_if_aliased",
     prefixed_pivot_columns: false,
-    pre_volatile_tokens: TokenSet::new([
+    pre_volatile_tokens: TokenSet([
       TokenType::CREATE,
       TokenType::REPLACE,
       TokenType::UNIQUE,
     ]),
-    privilege_follow_tokens: TokenSet::new([
+    privilege_follow_tokens: TokenSet([
       TokenType::COMMA,
       TokenType::L_PAREN,
       TokenType::ON,
     ]),
     procedure_options: Map([]),
-    query_modifier_tokens: TokenSet::new([
+    query_modifier_tokens: TokenSet([
       TokenType::CLUSTER_BY,
       TokenType::CONNECT_BY,
       TokenType::DISTRIBUTE_BY,
@@ -2506,7 +2499,7 @@ pub fn base_parser_config() -> ParserConfig {
     recursive_cte_search_kind: @set.Set::from_array([
       "BREADTH", "CYCLE", "DEPTH",
     ]),
-    reserved_tokens: TokenSet::new([
+    reserved_tokens: TokenSet([
       TokenType::AMP,
       TokenType::BACKSLASH,
       TokenType::CARET,
@@ -2550,13 +2543,13 @@ pub fn base_parser_config() -> ParserConfig {
     security_property_keywords: @set.Set::from_array([
       "DEFINER", "INVOKER", "NONE",
     ]),
-    select_start_tokens: TokenSet::new([
+    select_start_tokens: TokenSet([
       TokenType::L_PAREN,
       TokenType::SELECT,
       TokenType::WITH,
     ]),
     set_assignment_delimiters: @set.Set::from_array([":=", "=", "TO"]),
-    set_operations: TokenSet::new([
+    set_operations: TokenSet([
       TokenType::EXCEPT,
       TokenType::INTERSECT,
       TokenType::UNION,
@@ -2576,7 +2569,7 @@ pub fn base_parser_config() -> ParserConfig {
     ]),
     strict_cast: true,
     string_aliases: false,
-    struct_type_tokens: TokenSet::new([
+    struct_type_tokens: TokenSet([
       TokenType::NESTED,
       TokenType::OBJECT,
       TokenType::STRUCT,
@@ -2588,7 +2581,7 @@ pub fn base_parser_config() -> ParserConfig {
       (TokenType::EXISTS, Kind::Exists),
       (TokenType::SOME, Kind::Any),
     ]),
-    subquery_tokens: TokenSet::new([
+    subquery_tokens: TokenSet([
       TokenType::FROM,
       TokenType::SELECT,
       TokenType::WITH,
@@ -2599,7 +2592,7 @@ pub fn base_parser_config() -> ParserConfig {
     supports_omitted_interval_span_unit: false,
     supports_partition_selection: false,
     tablesample_csv: false,
-    table_alias_tokens: TokenSet::new([
+    table_alias_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -2849,12 +2842,12 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::XML,
       TokenType::YEAR,
     ]),
-    table_index_hint_tokens: TokenSet::new([
+    table_index_hint_tokens: TokenSet([
       TokenType::FORCE,
       TokenType::IGNORE,
       TokenType::USE,
     ]),
-    table_postfix_tokens: TokenSet::new([
+    table_postfix_tokens: TokenSet([
       TokenType::L_BRACE,
       TokenType::L_BRACKET,
       TokenType::L_PAREN,
@@ -2862,7 +2855,7 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::TABLE_SAMPLE,
       TokenType::UNPIVOT,
     ]),
-    table_terminators: TokenSet::new([
+    table_terminators: TokenSet([
       TokenType::ANTI,
       TokenType::ASOF,
       TokenType::COMMA,
@@ -2895,7 +2888,7 @@ pub fn base_parser_config() -> ParserConfig {
       (TokenType::PLUS, Kind::Add),
       (TokenType::COLLATE, Kind::Collate),
     ]),
-    text_match_excluded_tokens: TokenSet::new([
+    text_match_excluded_tokens: TokenSet([
       TokenType::BIT_STRING,
       TokenType::BYTE_STRING,
       TokenType::HEREDOC_STRING,
@@ -2906,8 +2899,8 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::STRING,
       TokenType::UNICODE_STRING,
     ]),
-    times: TokenSet::new([TokenType::TIME, TokenType::TIMETZ]),
-    timestamps: TokenSet::new([
+    times: TokenSet([TokenType::TIME, TokenType::TIMETZ]),
+    timestamps: TokenSet([
       TokenType::TIME,
       TokenType::TIMESTAMP,
       TokenType::TIMESTAMPLTZ,
@@ -2934,7 +2927,7 @@ pub fn base_parser_config() -> ParserConfig {
       ("NOT", [["DEFERRABLE"]]),
       ("DEFERRABLE", []),
     ]),
-    trigger_events: TokenSet::new([
+    trigger_events: TokenSet([
       TokenType::DELETE,
       TokenType::INSERT,
       TokenType::TRUNCATE,
@@ -2948,7 +2941,7 @@ pub fn base_parser_config() -> ParserConfig {
     trim_pattern_first: false,
     trim_types: @set.Set::from_array(["BOTH", "LEADING", "TRAILING"]),
     typed_lambda_args: false,
-    type_tokens: TokenSet::new([
+    type_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ARRAY,
       TokenType::BIGDECIMAL,
@@ -3079,7 +3072,7 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::XML,
       TokenType::YEAR,
     ]),
-    unnest_offset_alias_tokens: TokenSet::new([
+    unnest_offset_alias_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -3331,7 +3324,7 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::YEAR,
     ]),
     unpivot_value_columns_first: false,
-    update_alias_tokens: TokenSet::new([
+    update_alias_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -3600,7 +3593,7 @@ pub fn base_parser_config() -> ParserConfig {
     view_attributes: @set.Set::from_array([
       "ENCRYPTION", "SCHEMABINDING", "VIEW_METADATA",
     ]),
-    window_alias_tokens: TokenSet::new([
+    window_alias_tokens: TokenSet([
       TokenType::AGGREGATEFUNCTION,
       TokenType::ALL,
       TokenType::ANALYZE,
@@ -3858,7 +3851,7 @@ pub fn base_parser_config() -> ParserConfig {
       TokenType::XML,
       TokenType::YEAR,
     ]),
-    window_before_paren_tokens: TokenSet::new([TokenType::OVER]),
+    window_before_paren_tokens: TokenSet([TokenType::OVER]),
     window_exclude_options: Map::from_array([
       ("NO", [["OTHERS"]]),
       ("CURRENT", [["ROW"]]),

@@ -2,7 +2,7 @@
 // error handling and generic list/wrapper helpers.
 
 ///|
-let sentinel_none : Token = Token::new(SENTINEL, "SENTINEL")
+let sentinel_none : Token = Token(SENTINEL, "SENTINEL")
 
 ///|
 /// Python truthiness of a token (`Token.__bool__`).
@@ -39,7 +39,7 @@ pub(all) struct Parser {
 }
 
 ///|
-pub fn Parser::new(
+pub fn Parser::Parser(
   dialect : Dialect,
   error_level~ : ErrorLevel = Immediate,
   error_message_context~ : Int32 = 100,

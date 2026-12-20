@@ -141,7 +141,7 @@ fn apply_dialect_config(c : @core.DialectConfig) -> Unit {
 ///|
 fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   c.adjacent_strings_cannot_be_connected = true
-  c.alias_tokens = @core.TokenSet::new([
+  c.alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -397,7 +397,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.comment_table_alias_tokens = @core.TokenSet::new([
+  c.comment_table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -646,7 +646,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -907,7 +907,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   ])
   c.joins_have_equal_precedence = true
   c.log_defaults_to_ln = true
-  c.nested_type_tokens = @core.TokenSet::new([
+  c.nested_type_tokens = @core.TokenSet([
     @core.TokenType::ARRAY,
     @core.TokenType::LIST,
     @core.TokenType::LOWCARDINALITY,
@@ -931,7 +931,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   c.prefixed_pivot_columns = true
   c.supports_digit_prefixed_field_names = true
   c.supports_implicit_unnest = true
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -1183,7 +1183,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.update_alias_tokens = @core.TokenSet::new([
+  c.update_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,

@@ -12,7 +12,7 @@ fn explode_sql(
   let spark = @sqlglot.dialect("spark")
   let e = @core.parse_one(sql, dialect=spark)
   let e = if annotate {
-    let schema = @optimizer.MappingSchema::new(
+    let schema = @optimizer.MappingSchema(
       schema=@optimizer.schema_from_json_string(
         "{\"tbl\": {\"cells\": \"MAP<INT, STRING>\", \"arr\": \"ARRAY<INT>\"}}",
       ),

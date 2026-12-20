@@ -235,7 +235,7 @@ struct Suite {
 }
 
 ///|
-fn Suite::new(name : String) -> Suite {
+fn Suite::Suite(name : String) -> Suite {
   { name, passed: 0, failures: [], }
 }
 

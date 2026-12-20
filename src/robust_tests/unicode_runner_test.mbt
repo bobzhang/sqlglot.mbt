@@ -9,7 +9,7 @@ struct Report {
 }
 
 ///|
-fn Report::new(name : String) -> Report {
+fn Report::Report(name : String) -> Report {
   { name, passed: 0, failures: [], }
 }
 
@@ -83,7 +83,7 @@ fn cp_flags(c : Char) -> Int32 {
 ///|
 test "unicode: every code point's case mappings and classes match Python" {
   inspect(@core.unicode_version == uc_python_unicode_version, content="true")
-  let r = Report::new("unicode code points")
+  let r = Report("unicode code points")
   for b, expected in uc_block_hashes {
     let mut h = 2166136261U.reinterpret_as_int()
     for c in (b * 4096)..<((b + 1) * 4096) {
@@ -110,7 +110,7 @@ test "unicode: every code point's case mappings and classes match Python" {
 
 ///|
 test "unicode: re.IGNORECASE character equivalence matches Python" {
-  let r = Report::new("unicode ignorecase")
+  let r = Report("unicode ignorecase")
   let pool = uc_ignorecase.map(x => x.0)
   for row in uc_ignorecase {
     let (p, matches) = row
@@ -134,7 +134,7 @@ fn str_is_space(s : String) -> Bool {
 
 ///|
 test "unicode: string corpus matches Python" {
-  let r = Report::new("unicode strings")
+  let r = Report("unicode strings")
   for row in uc_strings {
     let (s, upper, lower, fold, repr, flags, n, int_value) = row
     let label = @core.py_repr_str(s)
@@ -207,7 +207,7 @@ fn attempt(f : () -> String raise) -> String {
 
 ///|
 test "unicode: SQL identifiers, tokens and normalization match Python" {
-  let r = Report::new("unicode sql")
+  let r = Report("unicode sql")
   for row in uc_sql {
     let (
       d,
@@ -285,7 +285,7 @@ test "unicode: SQL identifiers, tokens and normalization match Python" {
 
 ///|
 test "unicode: executor string functions match Python" {
-  let r = Report::new("unicode executor")
+  let r = Report("unicode executor")
   let rows : Array[Array[(String, @executor.Value)]] = uc_exec_strings.mapi((
     i,
     s,

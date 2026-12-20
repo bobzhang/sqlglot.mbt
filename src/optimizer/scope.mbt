@@ -103,7 +103,7 @@ pub fn Source::expression(self : Source) -> @core.Expr? {
 }
 
 ///|
-pub fn Scope::new(
+pub fn Scope::Scope(
   expression : @core.Expr,
   sources? : Map[String, Source],
   outer_columns~ : Array[String] = [],
@@ -241,7 +241,7 @@ pub fn Scope::branch(
       }
     None => ()
   }
-  Scope::new(
+  Scope(
     expression.unnest(),
     sources?=copy_sources(sources),
     parent=self,
@@ -475,7 +475,7 @@ pub fn Scope::columns(self : Scope) -> Array[@core.Expr] {
     }
   }
   let result = []
-  let ancestors = AncestorCache::new([
+  let ancestors = AncestorCache([
     Select,
     Qualify,
     Order,
@@ -792,7 +792,7 @@ pub fn traverse_scope(
 ) -> Array[Scope] raise @core.SqlglotError {
   if expression.kind.is_any([Query, DDL, DML]) {
     let out = []
-    traverse_scope_impl(Scope::new(expression), out)
+    traverse_scope_impl(Scope(expression), out)
     out
   } else {
     []
@@ -832,7 +832,7 @@ fn traverse_scope_impl(
       Some(ddl_expression) if ddl_expression.kind.is_a(Query) => {
         traverse_ctes(scope, out)
         traverse_scope_impl(
-          Scope::new(ddl_expression, cte_sources=scope.cte_sources),
+          Scope(ddl_expression, cte_sources=scope.cte_sources),
           out,
         )
       }
@@ -857,10 +857,7 @@ fn traverse_scope_impl(
     }
     for relation in relations {
       if relation.kind.is_a(Table) {
-        traverse_scope_impl(
-          Scope::new(relation, cte_sources=scope.cte_sources),
-          out,
-        )
+        traverse_scope_impl(Scope(relation, cte_sources=scope.cte_sources), out)
       }
     }
     for query in find_all_in_scope(expression, [Query]).collect() {
@@ -873,10 +870,7 @@ fn traverse_scope_impl(
             continue
           _ => ()
         }
-        traverse_scope_impl(
-          Scope::new(query, cte_sources=scope.cte_sources),
-          out,
-        )
+        traverse_scope_impl(Scope(query, cte_sources=scope.cte_sources), out)
       } else {
         traverse_scope_impl(scope.branch(query, SubqueryScope), out)
       }

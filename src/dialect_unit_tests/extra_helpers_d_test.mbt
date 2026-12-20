@@ -7,7 +7,7 @@ fn d_schema(json : String, dialect? : String) -> @optimizer.MappingSchema raise 
     Some(d) => Some(@sqlglot.dialect(d))
     None => None
   }
-  @optimizer.MappingSchema::new(
+  @optimizer.MappingSchema(
     schema=@optimizer.schema_from_json_string(json),
     dialect?,
   )

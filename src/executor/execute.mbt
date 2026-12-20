@@ -110,7 +110,7 @@ pub fn[T : @core.IntoPy] execute(
   }
   let schema = match mapping_schema {
     Some(s) => s
-    None => @optimizer.MappingSchema::new(schema~, dialect=d)
+    None => @optimizer.MappingSchema(schema~, dialect=d)
   }
   let table_args = tables_.supported_table_args
   if !table_args.is_empty() && table_args != schema.supported_table_args() {
@@ -126,6 +126,6 @@ pub fn[T : @core.IntoPy] execute(
     dialect=d,
     leave_tables_isolated=true,
   )
-  let plan = @planner.Plan::new(expression)
-  PythonExecutor::new(tables=tables_).execute(plan)
+  let plan = @planner.Plan(expression)
+  PythonExecutor(tables=tables_).execute(plan)
 }

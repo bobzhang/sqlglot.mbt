@@ -643,7 +643,7 @@ fn unnest_sql(
   }
   let arg = exprs[0]
   if arg.kind.is_a(GenerateDateArray) {
-    let mut generate_series = @core.Expr::new(
+    let mut generate_series = @core.Expr(
       GenerateSeries,
       @core.Args::from_iter(arg.args.iter()),
     )

@@ -135,7 +135,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     (@core.TokenType::HASH, @core.Kind::BitwiseXor),
   ])
   c.exponent = Map::from_array([(@core.TokenType::CARET, @core.Kind::Pow)])
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -411,7 +411,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   ])
   c.quoted_types_to_preserve = @set.Set::from_array(["char"])
   c.supports_omitted_interval_span_unit = true
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,

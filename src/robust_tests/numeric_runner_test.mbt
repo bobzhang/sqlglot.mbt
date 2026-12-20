@@ -86,7 +86,7 @@ fn Report::expect_num(
 
 ///|
 test "numeric: boundary literals round trip and simplify like Python" {
-  let r = Report::new("numeric sql")
+  let r = Report("numeric sql")
   let limits = []
   for row in num_sql {
     let (d, sql, roundtrip, simplified) = row
@@ -126,7 +126,7 @@ test "numeric: boundary literals round trip and simplify like Python" {
 
 ///|
 test "numeric: constant folding matches Python" {
-  let r = Report::new("numeric simplify")
+  let r = Report("numeric simplify")
   let limits = []
   for row in num_simplify {
     let (sql, expected) = row
@@ -145,7 +145,7 @@ test "numeric: constant folding matches Python" {
 
 ///|
 test "numeric: executor integers match Python or refuse to wrap" {
-  let r = Report::new("numeric executor")
+  let r = Report("numeric executor")
   let limits = []
   let rows : Array[Array[(String, @executor.Value)]] = num_exec_values.mapi((
     i,
@@ -173,7 +173,7 @@ test "numeric: executor integers match Python or refuse to wrap" {
 
 ///|
 test "numeric: serde of integer arguments matches Python or refuses" {
-  let r = Report::new("numeric serde")
+  let r = Report("numeric serde")
   for case in num_serde {
     let (sql, kind, payload, expected_sql) = case
     if kind == "error" {
@@ -209,7 +209,7 @@ test "numeric: serde of integer arguments matches Python or refuses" {
 
 ///|
 test "numeric: Literal.to_py and is_int match Python or refuse" {
-  let r = Report::new("numeric to_py")
+  let r = Report("numeric to_py")
   for case in num_to_py {
     let (literal, kind, value, is_int) = case
     let e = @sqlglot.parse_one(literal) catch {

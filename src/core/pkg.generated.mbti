@@ -789,6 +789,7 @@ pub impl Show for SqlglotError
 
 // Types and methods
 type Args
+pub fn Args::Args(capacity? : Int32) -> Self
 #alias("_[_]")
 pub fn Args::at(Self, String) -> Value
 pub fn Args::clear(Self) -> Unit
@@ -803,7 +804,6 @@ pub fn Args::iter(Self) -> Iter[(String, Value)]
 pub fn Args::iter2(Self) -> Iter2[String, Value]
 pub fn Args::keys(Self) -> Iter[String]
 pub fn Args::length(Self) -> Int32
-pub fn Args::new(capacity? : Int32) -> Self
 pub fn Args::remove(Self, String) -> Unit
 #alias("_[_]=_")
 pub fn Args::set(Self, String, Value) -> Unit
@@ -1139,8 +1139,8 @@ pub(all) struct DialectHooks {
   mut to_json_path : ((Dialect, Expr?) -> Expr? raise SqlglotError)?
   mut extra : Map[String, (Dialect, Expr) -> Expr?]
 }
+pub fn DialectHooks::DialectHooks() -> Self
 pub fn DialectHooks::copy(Self) -> Self
-pub fn DialectHooks::new() -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ErrorLevel {
@@ -1168,6 +1168,7 @@ pub struct Expr {
   uid : Int32
   // private fields
 }
+pub fn Expr::Expr(Kind, Args) -> Self
 pub fn[T : IntoPy] Expr::add(Self, T) -> Self raise SqlglotError
 pub fn Expr::add_comments(Self, Array[String]?, prepend? : Bool) -> Unit
 pub fn Expr::alias_(Self) -> String
@@ -1269,7 +1270,6 @@ pub fn Expr::name(Self) -> String
 pub fn Expr::named_selects(Self) -> Array[String]
 pub fn Expr::neg(Self) -> Self
 pub fn[T : IntoPy] Expr::neq(Self, T) -> Self raise SqlglotError
-pub fn Expr::new(Kind, Args) -> Self
 pub fn Expr::not_(Self, copy? : Bool) -> Self raise SqlglotError
 #deprecated
 pub fn Expr::not_equal(Self, Self) -> Bool
@@ -2057,8 +2057,8 @@ pub(all) struct GeneratorHooks {
   mut unicode_substitute : ((String) -> String)?
   mut safe_json_path_key_re : ((String) -> Bool)?
 }
+pub fn GeneratorHooks::GeneratorHooks() -> Self
 pub fn GeneratorHooks::copy(Self) -> Self
-pub fn GeneratorHooks::new() -> Self
 
 #derive(Eq, Hash)
 pub(all) enum Kind {
@@ -3237,6 +3237,7 @@ pub(all) struct Parser {
   mut chunk_index : Int32
   mut node_count : Int32
 }
+pub fn Parser::Parser(Dialect, error_level? : ErrorLevel, error_message_context? : Int32, max_errors? : Int32, max_nodes? : Int32) -> Self
 pub fn Parser::add_comments(Self, Expr?) -> Unit
 pub fn Parser::advance(Self, times? : Int32) -> Unit
 pub fn Parser::advance_any(Self, ignore_reserved? : Bool) -> Token?
@@ -3275,7 +3276,6 @@ pub fn Parser::match_texts(Self, ArrayView[String], advance? : Bool) -> Bool
 pub fn Parser::match_texts_upper(Self, ArrayView[String]) -> String?
 pub fn Parser::negate_range(Self, Expr?) -> Expr? raise SqlglotError
 pub fn Parser::negate_range_base(Self, Expr?) -> Expr? raise SqlglotError
-pub fn Parser::new(Dialect, error_level? : ErrorLevel, error_message_context? : Int32, max_errors? : Int32, max_nodes? : Int32) -> Self
 pub fn Parser::normalize_collate(Self, Expr) -> Unit
 pub fn Parser::parse(Self, Array[Token], String) -> Array[Expr?] raise SqlglotError
 pub fn Parser::parse_add_column(Self) -> Expr? raise SqlglotError
@@ -4002,8 +4002,8 @@ pub(all) struct ParserHooks {
   mut parse : ((Parser, Array[Token], String) -> Array[Expr?] raise SqlglotError)?
   mut parse_into : ((Parser, Array[Kind], Array[Token], String) -> Array[Expr?] raise SqlglotError)?
 }
+pub fn ParserHooks::ParserHooks() -> Self
 pub fn ParserHooks::copy(Self) -> Self
-pub fn ParserHooks::new() -> Self
 
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum PropertiesLocation {
@@ -4092,8 +4092,8 @@ pub struct Token {
   end : Int32
   mut comments : Array[String]
 }
+pub fn Token::Token(TokenType, String, line? : Int32, col? : Int32, start? : Int32, end? : Int32, comments? : Array[String]) -> Self
 pub fn Token::identifier(String) -> Self
-pub fn Token::new(TokenType, String, line? : Int32, col? : Int32, start? : Int32, end? : Int32, comments? : Array[String]) -> Self
 pub fn Token::number(Int32) -> Self
 pub fn Token::ok(Self) -> Bool
 #deprecated
@@ -4106,13 +4106,13 @@ pub impl Show for Token
 pub struct TokenSet {
   bits : FixedArray[Bool]
 }
+pub fn TokenSet::TokenSet(ArrayView[TokenType]) -> Self
 pub fn TokenSet::add(Self, TokenType) -> Unit
 pub fn TokenSet::contains(Self, TokenType) -> Bool
 pub fn TokenSet::copy(Self) -> Self
 pub fn TokenSet::empty() -> Self
 pub fn TokenSet::minus(Self, ArrayView[TokenType]) -> Self
 pub fn TokenSet::minus_set(Self, Self) -> Self
-pub fn TokenSet::new(ArrayView[TokenType]) -> Self
 pub fn TokenSet::remove(Self, TokenType) -> Unit
 pub fn TokenSet::to_array(Self) -> Array[TokenType]
 pub fn TokenSet::union(Self, ArrayView[TokenType]) -> Self
@@ -4608,7 +4608,7 @@ pub struct Tokenizer {
   mut peek : Char
   mut prev_token_line : Int32
 }
-pub fn Tokenizer::new(TokenizerSettings, numbers_can_be_underscore_separated? : Bool, identifiers_can_start_with_digit? : Bool, unescaped_sequences? : Map[String, String]) -> Self
+pub fn Tokenizer::Tokenizer(TokenizerSettings, numbers_can_be_underscore_separated? : Bool, identifiers_can_start_with_digit? : Bool, unescaped_sequences? : Map[String, String]) -> Self
 pub fn Tokenizer::tokenize(Self, String) -> Array[Token] raise SqlglotError
 
 pub(all) struct TokenizerSettings {
@@ -4659,9 +4659,9 @@ pub struct Trie {
   children : Map[Char, Trie]
   mut terminal : Bool
 }
+pub fn Trie::Trie() -> Self
 pub fn Trie::add(Self, String) -> Unit
 pub fn Trie::get(Self, Char) -> Self?
-pub fn Trie::new() -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum TrieResult {
@@ -4698,9 +4698,9 @@ pub struct WordTrie {
   children : Map[String, WordTrie]
   mut terminal : Bool
 }
+pub fn WordTrie::WordTrie() -> Self
 pub fn WordTrie::from_keys(Iter[String]) -> Self
 pub fn WordTrie::lookup(Self, ArrayView[String]) -> (TrieResult, Self)
-pub fn WordTrie::new() -> Self
 
 // Type aliases
 pub type ColumnOpFn = (Parser, Expr?, Expr?) -> Expr? raise SqlglotError

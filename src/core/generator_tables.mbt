@@ -375,7 +375,7 @@ pub fn base_generator_fns() -> GeneratorFns {
   {
     transforms: base_generator_transforms(),
     methods: Map([]),
-    hooks: GeneratorHooks::new(),
+    hooks: GeneratorHooks(),
     type_param_settings: Map([]),
     after_having_modifier_transforms: base_after_having_modifier_transforms(),
   }

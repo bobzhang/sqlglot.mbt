@@ -27,7 +27,7 @@ test "optimizer annotate_functions" {
     annotate_functions_fixtures,
     pretty=false,
     (e, c) => {
-      let schema = @optimizer.MappingSchema::new(
+      let schema = @optimizer.MappingSchema(
         schema=@optimizer.schema_from_json_string(annotate_funcs_schema_json),
         dialect?=c.dialect,
       )

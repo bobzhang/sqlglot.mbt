@@ -15,7 +15,7 @@ pub struct Resolver {
 }
 
 ///|
-pub fn Resolver::new(
+pub fn Resolver::Resolver(
   scope : Scope,
   schema : MappingSchema,
   infer_schema~ : Bool = true,
@@ -123,7 +123,7 @@ pub fn Resolver::outer_resolvers(self : Resolver) -> Array[Resolver] {
   let mut scope = self.scope
   while scope.can_be_correlated && scope.parent is Some(p) {
     scope = p
-    out.push(Resolver::new(scope, self.schema, infer_schema=self.infer_schema))
+    out.push(Resolver(scope, self.schema, infer_schema=self.infer_schema))
   }
   out
 }
@@ -507,7 +507,7 @@ fn Resolver::get_unnest_column_type(
   let table_name = if column.table_name() != "" {
     column.table_name()
   } else {
-    let parent_resolver = Resolver::new(
+    let parent_resolver = Resolver(
       scope,
       self.schema,
       infer_schema=self.infer_schema,

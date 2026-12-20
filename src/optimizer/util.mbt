@@ -145,7 +145,7 @@ priv struct AncestorCache {
 }
 
 ///|
-fn AncestorCache::new(kinds : Array[@core.Kind]) -> AncestorCache {
+fn AncestorCache::AncestorCache(kinds : Array[@core.Kind]) -> AncestorCache {
   { kinds, memo: {}, }
 }
 

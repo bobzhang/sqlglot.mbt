@@ -98,7 +98,7 @@ pub fn Parser::parse_group(
     }
   }
   // re-establish parents for the lists built in place
-  let g = Expr::new(Group, group.args)
+  let g = Expr(Group, group.args)
   Some(self.expression(g, comments~))
 }
 

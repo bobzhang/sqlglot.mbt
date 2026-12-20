@@ -65,7 +65,7 @@ pub(all) struct GeneratorHooks {
 pub type GenExprFn = (Generator, Expr) -> Expr raise SqlglotError
 
 ///|
-pub fn GeneratorHooks::new() -> GeneratorHooks {
+pub fn GeneratorHooks::GeneratorHooks() -> GeneratorHooks {
   {
     add_column_sql: None,
     after_limit_modifiers: None,

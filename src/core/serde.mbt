@@ -292,7 +292,7 @@ fn serde_load_node(payload : Map[String, Json]) -> Value raise SqlglotError {
   }
   expression.meta = match payload.get(serde_meta) {
     Some(Object(m)) => {
-      let meta = Args::new()
+      let meta = Args()
       for k, v in m {
         meta[k] = serde_leaf_from_json(v)
       }

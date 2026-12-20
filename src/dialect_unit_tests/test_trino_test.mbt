@@ -27,7 +27,7 @@ test "TestTrino.test_concat_ws_typed" {
       ),
     ] {
     let (a_type, b_type, expected) = case
-    let schema = @optimizer.MappingSchema::new(
+    let schema = @optimizer.MappingSchema(
       schema=@optimizer.schema_from_json_string(
         "{\"t\": {\"sep\": \"STRING\", \"a\": \"\{a_type}\", \"b\": \"\{b_type}\"}}",
       ),

@@ -19,7 +19,7 @@ fn doc_ident(name : String) -> @core.Expr raise {
 ///|
 fn doc_schema(mapping : Json) -> @optimizer.MappingSchema raise {
   match @optimizer.SchemaNode::from_json(mapping) {
-    Dict(m) => @optimizer.MappingSchema::new(schema=m)
+    Dict(m) => @optimizer.MappingSchema(schema=m)
     _ => fail("expected a mapping")
   }
 }
@@ -726,7 +726,7 @@ test "doctest optimizer" {
   assert_eq(scopes[1].sources.keys().collect(), ["y"])
   assert_eq(
     doc_sql(
-      @optimizer.Simplifier::new().simplify_startswith(
+      @optimizer.Simplifier().simplify_startswith(
         @sqlglot.parse_one("STARTSWITH('foo', 'f')"),
       ),
     ),

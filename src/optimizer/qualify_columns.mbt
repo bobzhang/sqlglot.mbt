@@ -10,7 +10,7 @@ pub fn qualify_columns(
   infer_schema? : Bool,
   allow_partial_qualification~ : Bool = false,
 ) -> @core.Expr raise @core.SqlglotError {
-  let annotator = TypeAnnotator::new(schema)
+  let annotator = TypeAnnotator(schema)
   let infer_schema = match infer_schema {
     Some(b) => b
     None => schema.empty()
@@ -25,7 +25,7 @@ pub fn qualify_columns(
     let scope_expression = scope.expression
     let is_select = scope_expression.kind.is_a(Select)
     separate_pseudocolumns(scope, pseudocolumns)
-    let resolver = Resolver::new(scope, schema, infer_schema~)
+    let resolver = Resolver(scope, schema, infer_schema~)
     pop_table_column_aliases(scope.ctes())
     pop_table_column_aliases(scope.derived_tables())
     let using_column_tables = expand_using(scope, resolver)
@@ -146,7 +146,7 @@ fn separate_pseudocolumns(
     }
     if name != "LEVEL" ||
       (scope_expression.kind.is_a(Select) && scope_expression.has("connect")) {
-      column.replace(Some(@core.Expr::new(Pseudocolumn, column.args.copy())))
+      column.replace(Some(@core.Expr(Pseudocolumn, column.args.copy())))
       |> ignore
       has_pseudocolumns = true
     }

@@ -10,7 +10,7 @@ pub struct CopyBudget {
 }
 
 ///|
-pub fn CopyBudget::new(
+pub fn CopyBudget::CopyBudget(
   expression : @core.Expr,
   max_copy_factor~ : Int32? = Some(8),
   min_copy_budget~ : Int32 = 1000,
@@ -66,11 +66,7 @@ pub fn merge_subqueries(
   min_copy_budget~ : Int32 = 1000,
 ) -> @core.Expr raise @core.SqlglotError {
   let mut scopes = traverse_scope(expression)
-  let copy_budget = CopyBudget::new(
-    expression,
-    max_copy_factor~,
-    min_copy_budget~,
-  )
+  let copy_budget = CopyBudget(expression, max_copy_factor~, min_copy_budget~)
   let (expression, merged_ctes) = merge_ctes(
     expression,
     leave_tables_isolated~,
@@ -109,7 +105,7 @@ pub fn merge_ctes(
 ) -> (@core.Expr, Bool) raise @core.SqlglotError {
   let copy_budget = match copy_budget {
     Some(c) => c
-    None => CopyBudget::new(expression)
+    None => CopyBudget(expression)
   }
   let scopes = match scopes {
     Some(s) => s
@@ -170,7 +166,7 @@ pub fn merge_derived_tables(
 ) -> @core.Expr raise @core.SqlglotError {
   let copy_budget = match copy_budget {
     Some(c) => c
-    None => CopyBudget::new(expression)
+    None => CopyBudget(expression)
   }
   let scopes = match scopes {
     Some(s) => s

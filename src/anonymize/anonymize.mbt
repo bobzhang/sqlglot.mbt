@@ -75,7 +75,7 @@ pub fn anonymize(
         }
       }
       tokens.push(
-        @core.Token::new(
+        @core.Token(
           UNKNOWN,
           text,
           start~,
@@ -107,7 +107,7 @@ fn tokenize_partial(
   d : @core.Dialect,
   sql : String,
 ) -> (Array[@core.Token], Bool) {
-  let tokenizer = @core.Tokenizer::new(
+  let tokenizer = @core.Tokenizer(
     d.tokenizer,
     numbers_can_be_underscore_separated=d.cfg.numbers_can_be_underscore_separated,
     identifiers_can_start_with_digit=d.cfg.identifiers_can_start_with_digit,
@@ -151,7 +151,7 @@ fn anonymize_impl(tokens : Array[@core.Token], d : @core.Dialect) -> Unit {
     let token = tokens[i]
     let comments = token.comments.map(c => blank(c.to_array()))
     fn update(text : String) -> Unit {
-      tokens[i] = @core.Token::new(
+      tokens[i] = @core.Token(
         token.token_type,
         text,
         line=token.line,

@@ -5,7 +5,7 @@ pub struct TokenSet {
 }
 
 ///|
-pub fn TokenSet::new(types : ArrayView[TokenType]) -> TokenSet {
+pub fn TokenSet::TokenSet(types : ArrayView[TokenType]) -> TokenSet {
   let bits = FixedArray::make(all_token_types.length(), false)
   for t in types {
     bits[t.id()] = true
@@ -15,7 +15,7 @@ pub fn TokenSet::new(types : ArrayView[TokenType]) -> TokenSet {
 
 ///|
 pub fn TokenSet::empty() -> TokenSet {
-  TokenSet::new([])
+  TokenSet([])
 }
 
 ///|
@@ -109,20 +109,20 @@ pub struct WordTrie {
 }
 
 ///|
-pub fn WordTrie::new() -> WordTrie {
+pub fn WordTrie::WordTrie() -> WordTrie {
   { children: Map([]), terminal: false, }
 }
 
 ///|
 pub fn WordTrie::from_keys(keys : Iter[String]) -> WordTrie {
-  let t = WordTrie::new()
+  let t = WordTrie()
   for k in keys {
     let mut cur = t
     for w in py_split(k, " ") {
       cur = match cur.children.get(w) {
         Some(c) => c
         None => {
-          let c = WordTrie::new()
+          let c = WordTrie()
           cur.children[w] = c
           c
         }

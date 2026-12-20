@@ -97,7 +97,7 @@ pub fn diff(
       (source_mapping[m.0.uid], target_mapping[m.1.uid])
     })
   }
-  ChangeDistiller::new(f~, t~, dialect?).diff(
+  ChangeDistiller(f~, t~, dialect?).diff(
     source_copy,
     target_copy,
     matchings~,
@@ -154,7 +154,7 @@ pub struct ChangeDistiller {
 }
 
 ///|
-pub fn ChangeDistiller::new(
+pub fn ChangeDistiller::ChangeDistiller(
   f~ : Double = 0.6,
   t~ : Double = 0.6,
   dialect? : @core.Dialect,

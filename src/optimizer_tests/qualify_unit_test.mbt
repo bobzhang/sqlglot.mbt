@@ -667,7 +667,7 @@ test "qualify: unnest type trace is memoized" {
 
 ///|
 test "TestOptimizer.test_annotate_types_caches_schema_lookups" {
-  let schema = @optimizer.MappingSchema::new(
+  let schema = @optimizer.MappingSchema(
     schema=@optimizer.schema_from_json_string("{\"t\": {\"a\": \"INT\"}}"),
   )
   let qualified = @optimizer.qualify(parse_sql("SELECT a, a FROM t"), schema~)
@@ -796,7 +796,7 @@ test "qualify_columns: struct star expansion types" {
 ///|
 test "qualify: snowflake positional columns" {
   let snowflake = @core.Dialect::get_or_raise("snowflake")
-  let visible_schema = @optimizer.MappingSchema::new(
+  let visible_schema = @optimizer.MappingSchema(
     schema=@optimizer.schema_from_json_string(
       "{\"t\": {\"hidden\": \"INT\", \"HAS SPACE\": \"INT\"}}",
     ),
@@ -859,7 +859,7 @@ test "qualify_columns__invalid: unresolvable column instead of unknown table" {
     #|ON inline_view.a = table3.a
   assert_raises_with(
     () => {
-      let schema = @optimizer.MappingSchema::new()
+      let schema = @optimizer.MappingSchema()
       schema.add_table_str("table3", columns=["a"])
       let expression = @optimizer.qualify_columns(parse_sql(sql), schema)
       @optimizer.validate_qualify_columns(expression) |> ignore

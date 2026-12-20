@@ -30,7 +30,7 @@ fn Case::schema(
         @optimizer.schema_from_json_string(default)
       }
   }
-  @optimizer.MappingSchema::new(schema=mapping, dialect?=self.dialect)
+  @optimizer.MappingSchema(schema=mapping, dialect?=self.dialect)
 }
 
 ///|

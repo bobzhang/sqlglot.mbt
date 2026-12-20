@@ -632,7 +632,7 @@ fn parse_execute(p : @core.Parser) -> @core.Expr? raise @core.SqlglotError {
   )
   if @core.py_lower(execute.name()) == "sp_executesql" {
     execute = p.expression(
-      @core.Expr::new(ExecuteSql, @core.Args::from_iter(execute.args.iter())),
+      @core.Expr(ExecuteSql, @core.Args::from_iter(execute.args.iter())),
     )
   }
   Some(execute)
@@ -640,7 +640,7 @@ fn parse_execute(p : @core.Parser) -> @core.Expr? raise @core.SqlglotError {
 
 ///|
 fn parse_datepart(p : @core.Parser) -> @core.Expr? raise @core.SqlglotError {
-  let this = p.parse_var(tokens=@core.TokenSet::new([IDENTIFIER]))
+  let this = p.parse_var(tokens=@core.TokenSet([IDENTIFIER]))
   let expression = if p.match_(COMMA) { p.parse_bitwise() } else { None }
   let name = @core.map_date_part(this, dialect=p.dialect)
   Some(
@@ -881,7 +881,7 @@ fn parse_user_defined_function(
     Some(t) if kind == Some(PROCEDURE) => {
       let mut expressions = t.expressions()
       if !(!expressions.is_empty() ||
-        p.match_set(@core.TokenSet::new([ALIAS, WITH]), advance=false)) {
+        p.match_set(@core.TokenSet([ALIAS, WITH]), advance=false)) {
         expressions = p.parse_csv(() => p.parse_function_parameter())
       }
       Some(

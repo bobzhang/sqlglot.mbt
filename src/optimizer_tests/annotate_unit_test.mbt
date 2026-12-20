@@ -65,7 +65,7 @@ test "annotate_types: set operation with a VALUES operand" {
 
 ///|
 test "annotate_types: untyped binary operands" {
-  let annotator = @optimizer.TypeAnnotator::new(@optimizer.MappingSchema::new())
+  let annotator = @optimizer.TypeAnnotator(@optimizer.MappingSchema())
   let binary = parse_sql("a + b")
   annotator.annotate_binary(binary)
   assert_true(binary.is_type([UNKNOWN]))
@@ -417,7 +417,7 @@ fn udf_schema(
   schema : String,
   udfs : String,
 ) -> @optimizer.MappingSchema raise @core.SqlglotError {
-  @optimizer.MappingSchema::new(
+  @optimizer.MappingSchema(
     schema=@optimizer.schema_from_json_string(schema),
     udf_mapping=@optimizer.schema_from_json_string(udfs),
   )
@@ -471,7 +471,7 @@ test "annotate_types: udfs" {
 
   // get_udf_type with string input
   let dtype = fn(udfs : String, udf : String) raise {
-    @optimizer.MappingSchema::new(
+    @optimizer.MappingSchema(
       udf_mapping=@optimizer.schema_from_json_string(udfs),
     )
     .get_udf_type_str(udf)

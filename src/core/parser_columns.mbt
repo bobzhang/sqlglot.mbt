@@ -35,7 +35,7 @@ pub fn Parser::parse_types_base(
     type_token = Some(self.prev.token_type)
   } else {
     let identifier = if allow_identifiers {
-      self.parse_id_var(any_token=false, tokens=TokenSet::new([VAR]))
+      self.parse_id_var(any_token=false, tokens=TokenSet([VAR]))
     } else {
       None
     }
@@ -127,7 +127,7 @@ pub fn Parser::parse_types_base(
       expressions = Some(self.parse_csv(() => self.parse_json_type_arg()))
     } else if is_aggregate {
       let func_or_ident = expr_or(self.parse_function(anonymous=true), () => {
-        self.parse_id_var(any_token=false, tokens=TokenSet::new([VAR, ANY]))
+        self.parse_id_var(any_token=false, tokens=TokenSet([VAR, ANY]))
       })
       let foi = match func_or_ident {
         Some(f) => f
@@ -641,7 +641,7 @@ pub fn Parser::parse_colon_as_variant_extract(
       this = t
       path_parts = p
     }
-    let key = self.parse_id_var(any_token=true, tokens=TokenSet::new([SELECT]))
+    let key = self.parse_id_var(any_token=true, tokens=TokenSet([SELECT]))
     match key {
       Some(k) => {
         let quoted = k.kind == Identifier && k.has("quoted")
@@ -653,8 +653,7 @@ pub fn Parser::parse_colon_as_variant_extract(
     }
     while true {
       if self.match_(DOT) {
-        match
-          self.parse_id_var(any_token=true, tokens=TokenSet::new([SELECT])) {
+        match self.parse_id_var(any_token=true, tokens=TokenSet([SELECT])) {
           Some(next_key) => {
             let quoted = next_key.kind == Identifier && next_key.has("quoted")
             path_parts.push(

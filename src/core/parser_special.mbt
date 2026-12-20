@@ -155,7 +155,7 @@ pub fn Parser::parse_char(self : Parser) -> Expr? raise SqlglotError {
 pub fn Parser::parse_charset_name(self : Parser) -> Expr? raise SqlglotError {
   match self.fns.hooks.parse_charset_name {
     Some(f) => f(self)
-    None => self.parse_var(tokens=TokenSet::new([BINARY, IDENTIFIER]))
+    None => self.parse_var(tokens=TokenSet([BINARY, IDENTIFIER]))
   }
 }
 
@@ -282,7 +282,7 @@ pub fn Parser::build_cast_base(
   kwargs : Array[(String, Value?)],
 ) -> Expr raise SqlglotError {
   let kind = if strict { Cast } else { TryCast }
-  let args = Args::new()
+  let args = Args()
   for kv in kwargs {
     match kv.1 {
       Some(v) => args[kv.0] = v
@@ -295,7 +295,7 @@ pub fn Parser::build_cast_base(
       None => ()
     }
   }
-  self.expression(Expr::new(kind, args))
+  self.expression(Expr(kind, args))
 }
 
 ///|

@@ -160,7 +160,7 @@ pub fn Value::as_str(self : Value) -> String? {
 
 ///|
 /// Creates a new expression of `kind` with the given arguments. `None` arguments are skipped.
-pub fn Expr::new(kind : Kind, args : Args) -> Expr {
+pub fn Expr::Expr(kind : Kind, args : Args) -> Expr {
   let e = {
     kind,
     args,
@@ -198,7 +198,7 @@ pub fn mk(kind : Kind, args : ArrayView[(String, &IntoValue)]) -> Expr {
     }
     values[i] = v
   }
-  let m = Args::new(capacity=present)
+  let m = Args(capacity=present)
   let mut none_keys : Array[String]? = None
   for i, kv in args {
     match values[i] {
@@ -210,7 +210,7 @@ pub fn mk(kind : Kind, args : ArrayView[(String, &IntoValue)]) -> Expr {
         }
     }
   }
-  let e = Expr::new(kind, m)
+  let e = Expr(kind, m)
   // a later non-None value for the same key wins, as in a Python kwargs dict
   if none_keys is Some(keys) {
     let keys = keys.filter(k => !m.contains(k))
@@ -254,7 +254,7 @@ fn Expr::forget_none_key(self : Expr, key : String) -> Unit {
 ///|
 /// Builds an expression with no arguments.
 pub fn mk0(kind : Kind) -> Expr {
-  Expr::new(kind, Args::new())
+  Expr(kind, Args())
 }
 
 ///|
@@ -795,7 +795,7 @@ pub fn Expr::get_meta(self : Expr) -> Args {
             ("end", Int(p.end.to_int64())),
           ])
         }
-        None => Args::new()
+        None => Args()
       }
       self.meta = Some(m)
       m
@@ -886,7 +886,7 @@ pub fn Expr::copy(self : Expr) -> Expr {
 fn Expr::copy_shell(self : Expr) -> Expr {
   {
     kind: self.kind,
-    args: Args::new(capacity=self.args.length()),
+    args: Args(capacity=self.args.length()),
     parent: None,
     arg_key: None,
     index: None,
@@ -900,7 +900,7 @@ fn Expr::copy_shell(self : Expr) -> Expr {
     },
     meta: match self.meta {
       Some(m) => {
-        let m2 = Args::new(capacity=m.length())
+        let m2 = Args(capacity=m.length())
         for k, v in m {
           m2[k] = copy_value(v)
         }

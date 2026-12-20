@@ -3,7 +3,7 @@
 ///|
 /// Python `Tokenizer()` (the base dialect's tokenizer).
 fn base_tokenizer() -> @core.Tokenizer {
-  @core.Tokenizer::new(@core.base_dialect().tokenizer)
+  @core.Tokenizer(@core.base_dialect().tokenizer)
 }
 
 ///|

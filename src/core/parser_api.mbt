@@ -19,7 +19,7 @@ pub fn Dialect::tokenize_base(
   self : Dialect,
   sql : String,
 ) -> Array[Token] raise SqlglotError {
-  Tokenizer::new(
+  Tokenizer(
     self.tokenizer,
     numbers_can_be_underscore_separated=self.cfg.numbers_can_be_underscore_separated,
     identifiers_can_start_with_digit=self.cfg.identifiers_can_start_with_digit,
@@ -36,13 +36,7 @@ pub fn Dialect::parser(
   max_errors~ : Int32 = 3,
   max_nodes~ : Int32 = -1,
 ) -> Parser {
-  Parser::new(
-    self,
-    error_level~,
-    error_message_context~,
-    max_errors~,
-    max_nodes~,
-  )
+  Parser(self, error_level~, error_message_context~, max_errors~, max_nodes~)
 }
 
 ///|

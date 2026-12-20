@@ -46,13 +46,13 @@ let ignore_respect_nulls_window_functions : Array[@core.Kind] = [
 ]
 
 ///|
-let seq_base : Template = Template::new("(ROW_NUMBER() OVER (ORDER BY 1) - 1)")
+let seq_base : Template = Template("(ROW_NUMBER() OVER (ORDER BY 1) - 1)")
 
 ///|
-let seq_unsigned : Template = Template::new(":base % :max_val")
+let seq_unsigned : Template = Template(":base % :max_val")
 
 ///|
-let seq_signed : Template = Template::new(
+let seq_signed : Template = Template(
   "(CASE WHEN :base % :max_val >= :half THEN :base % :max_val - :max_val ELSE :base % :max_val END)",
 )
 

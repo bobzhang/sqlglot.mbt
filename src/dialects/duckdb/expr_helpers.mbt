@@ -221,7 +221,7 @@ priv struct Template {
 }
 
 ///|
-fn Template::new(sql : String) -> Template {
+fn Template::Template(sql : String) -> Template {
   { sql, cell: None, }
 }
 

@@ -18,7 +18,7 @@ pub struct Node {
 let node_counter : Ref[Int32] = Ref(0)
 
 ///|
-fn Node::new(
+fn Node::Node(
   name : String,
   expression : @core.Expr,
   source : @core.Expr,
@@ -370,7 +370,7 @@ fn to_node(
     let created_setop = upstream is None
     let upstream = match upstream {
       Some(u) => u
-      None => Node::new(name, select, scope.expression)
+      None => Node(name, select, scope.expression)
     }
     let index = match column {
       ByIndex(i) => i
@@ -413,7 +413,7 @@ fn to_node(
   } else {
     scope.expression
   }
-  let node = Node::new(
+  let node = Node(
     match scope_name {
       Some(s) if s != "" => "\{s}.\{column.to_string()}"
       _ => column.to_string()
@@ -448,7 +448,7 @@ fn to_node(
         ScopeSource(s) => s.expression
         TableSource(t) => t
       }
-      let star_node = Node::new(sql_nc(select, ctx.dialect), src_expr, src_expr)
+      let star_node = Node(sql_nc(select, ctx.dialect), src_expr, src_expr)
       node.downstream.push(star_node)
       emit(ctx, star_node)
     }
@@ -606,7 +606,7 @@ fn to_node(
                   Some(TableSource(t)) => t
                   _ => @core.mk0(Placeholder)
                 }
-                let pivot_leaf = Node::new(
+                let pivot_leaf = Node(
                   sql_nc(downstream_column, None),
                   col_expr,
                   col_expr,
@@ -621,7 +621,7 @@ fn to_node(
             Some(TableSource(t)) => t
             _ => @core.mk0(Placeholder)
           }
-          let leaf = Node::new(sql_nc(c, None), col_expr, col_expr)
+          let leaf = Node(sql_nc(c, None), col_expr, col_expr)
           node.downstream.push(leaf)
           emit(ctx, leaf)
         }

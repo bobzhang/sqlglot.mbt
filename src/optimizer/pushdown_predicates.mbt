@@ -152,7 +152,7 @@ fn pushdown_cnf(
   // The predicates are the operands of one connector: their JOIN/WHERE ancestor is
   // found once for the whole chain (pushing a predicate replaces it by TRUE, which
   // doesn't move the others).
-  let clauses = AncestorCache::new([Join, Where])
+  let clauses = AncestorCache([Join, Where])
   for predicate in predicates {
     for
       _, node in nodes_for_predicate(
