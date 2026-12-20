@@ -359,7 +359,7 @@ def tokenizer_settings_full(cls, fn_name, pub=True):
     L.append(f"    numbers_can_have_decimals: {str(cls.NUMBERS_CAN_HAVE_DECIMALS).lower()},")
     for d in ["quotes_map", "identifiers_map", "identifier_chars", "format_strings", "string_escapes_set", "byte_string_escapes_set", "escape_follow_chars_set", "identifier_escapes_set", "comments_map", "commands_set"]:
         L.append(f"    {d}: Map([]),")
-    L.append("    keyword_trie: Trie::new(),")
+    L.append("    keyword_trie: Trie(),")
     L.append("  }")
     L.append("}")
     return L
