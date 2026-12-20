@@ -249,7 +249,7 @@ def enc_enum(v):
 
 
 def enc_tokenset(v):
-    return "TokenSet::new([" + ", ".join(sorted(enc_tt(x) for x in v)) + "])"
+    return "TokenSet([" + ", ".join(sorted(enc_tt(x) for x in v)) + "])"
 
 
 def enc_tt_array(v):
@@ -436,7 +436,7 @@ def gen():
                 v = getattr(class_for(D, cat), a)
                 pv = getattr(class_for(P, cat), a)
                 if not values_equal(v, pv):
-                    code = enc(v).replace("TokenSet::", "@core.TokenSet::").replace("Kind::", "@core.Kind::").replace("TokenType::", "@core.TokenType::").replace("DType::", "@core.DType::").replace("PropertiesLocation::", "@core.PropertiesLocation::").replace("NormalizationStrategy::", "@core.NormalizationStrategy::").replace("StrOrBool::", "@core.StrOrBool::")
+                    code = enc(v).replace("TokenSet(", "@core.TokenSet(").replace("Kind::", "@core.Kind::").replace("TokenType::", "@core.TokenType::").replace("DType::", "@core.DType::").replace("PropertiesLocation::", "@core.PropertiesLocation::").replace("NormalizationStrategy::", "@core.NormalizationStrategy::").replace("StrOrBool::", "@core.StrOrBool::")
                     out.append(f"  c.{snake(a)} = {code}")
                     cnt += 1
             if cnt == 0:
