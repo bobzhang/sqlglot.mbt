@@ -111,7 +111,7 @@ fn first_case_mapped(
 ///|
 fn is_ascii_string(s : String) -> Bool {
   for i in 0..<s.length() {
-    if s.code_unit_at(i).to_int() >= 128 {
+    if s[i].to_int() >= 128 {
       return false
     }
   }
