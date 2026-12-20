@@ -22,7 +22,7 @@ test "table_depth_mismatch" {
 
 ///|
 test "tables" {
-  let one = fn() { @executor.Table::new(columns=["a"], rows=[[Int(1L)]]) }
+  let one = fn() { @executor.Table(columns=["a"], rows=[[Int(1L)]]) }
   let tables = @executor.ensure_tables(
     Some({
       "catalog1": Nested({
@@ -53,7 +53,7 @@ test "tables" {
 
 ///|
 test "static_queries" {
-  let s = Suite::new("static_queries")
+  let s = Suite("static_queries")
   for
     case in [
       ("SELECT 1", ["1"], "[(1,)]"),
@@ -85,7 +85,7 @@ test "operators_apply_to_a_whole_case_expression" {
       #|{"t": [{"a": 1}, {"a": 2}]}
     ),
   )
-  let s = Suite::new("case_expression")
+  let s = Suite("case_expression")
   for
     case in [
       (
@@ -106,7 +106,7 @@ test "operators_apply_to_a_whole_case_expression" {
 
 ///|
 test "like" {
-  let s = Suite::new("like")
+  let s = Suite("like")
   let tables = mk_tables(
     (
       #|{"t": [{"s": "Bump version"}, {"s": "Add feature"}, {"s": None}]}
@@ -216,7 +216,7 @@ test "dpipe" {
       #|{"t": [{"a": "x", "b": "y", "n": 1, "arr": [1, 2], "nul": None}]}
     ),
   )
-  let s = Suite::new("dpipe")
+  let s = Suite("dpipe")
   for
     case in [
       ("a || b", "'xy'"),
@@ -273,7 +273,7 @@ test "typed_division" {
       #|{"t": [{"n": 10, "d": 3}]}
     ),
   )
-  let s = Suite::new("typed_division")
+  let s = Suite("typed_division")
   for
     case in [
       ("SELECT n / 3.0 AS x FROM t", "10 / 3"),
@@ -334,7 +334,7 @@ test "null_ordering_honors_nulls_first_and_dialect_defaults" {
       #|{"t": [{"a": 1}, {"a": None}, {"a": 3}, {"a": None}]}
     ),
   )
-  let s = Suite::new("null_ordering")
+  let s = Suite("null_ordering")
   for
     case in [
       ("SELECT a FROM t ORDER BY a NULLS FIRST", "[None, None, 1, 3]"),
@@ -437,7 +437,7 @@ test "scalar_functions" {
     time: { hour: 12, minute: 0, second: 0, microsecond: 0, },
     tz: None,
   }
-  let s = Suite::new("scalar_functions")
+  let s = Suite("scalar_functions")
   with_now(now, () => {
     for
       case in [
@@ -578,7 +578,7 @@ test "scalar_functions" {
 
 ///|
 test "sql_three_valued_boolean_logic" {
-  let s = Suite::new("three_valued_logic")
+  let s = Suite("three_valued_logic")
   for
     case in [
       ("NOT TRUE", "False"),
@@ -649,7 +649,7 @@ test "sql_three_valued_boolean_logic" {
 ///|
 test "sql_boolean_logic_preserves_short_circuiting" {
   let evaluations = []
-  let executor = @executor.PythonExecutor::new(env={
+  let executor = @executor.PythonExecutor(env={
     "RECORD_EVALUATION": Func({
       name: "RECORD_EVALUATION",
       call: _ => {
@@ -718,7 +718,7 @@ test "group_by" {
       #|{"x": [{"a": 1, "b": 10}, {"a": 2, "b": 20}, {"a": 3, "b": 28}, {"a": 2, "b": 25}, {"a": 1, "b": 40}]}
     ),
   )
-  let s = Suite::new("group_by")
+  let s = Suite("group_by")
   for
     case in [
       (
@@ -794,7 +794,7 @@ test "nested_values" {
       #|{"foo": [{"raw": {"name": "Hello, World", "a": [{"b": 1}]}}]}
     ),
   )
-  let s = Suite::new("nested_values")
+  let s = Suite("nested_values")
   for
     case in [
       ("SELECT raw:name AS name FROM foo", "NAME", "[('Hello, World',)]"),
@@ -844,7 +844,7 @@ test "nested_values" {
 
 ///|
 test "agg_order" {
-  let plan = @planner.Plan::new(
+  let plan = @planner.Plan(
     @optimizer.optimize(
       @sqlglot.parse_one(
         "SELECT AVG(bill_length_mm) AS avg_bill_length, AVG(bill_depth_mm) AS avg_bill_depth FROM penguins",
@@ -858,7 +858,7 @@ test "agg_order" {
 
 ///|
 test "table_to_pylist" {
-  let table = @executor.Table::new(columns=["id", "product", "price"], rows=[
+  let table = @executor.Table(columns=["id", "product", "price"], rows=[
     [Int(1L), Str("Shirt"), Float(20.0)],
     [Int(2L), Str("Shoes"), Float(60.0)],
   ])
@@ -882,7 +882,7 @@ test "count_distinct" {
       #|{"t": {"a": "VARCHAR", "v": "INT"}}
     ),
   )
-  let s = Suite::new("count_distinct")
+  let s = Suite("count_distinct")
   for
     case in [
       ("SELECT COUNT(DISTINCT v) AS c FROM t", "[(2,)]"),

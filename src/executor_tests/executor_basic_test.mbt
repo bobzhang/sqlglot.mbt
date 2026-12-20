@@ -29,7 +29,7 @@ test "execute_callable" {
       #|{"x": {"a": "VARCHAR", "b": "VARCHAR"}, "y": {"b": "VARCHAR", "c": "VARCHAR"}, "z": {"d": "VARCHAR"}}
     ),
   )
-  let s = Suite::new("execute_callable")
+  let s = Suite("execute_callable")
   for
     case in [
       ("SELECT * FROM x", ["a", "b"], "[('a', 'd'), ('b', 'e'), ('c', 'f')]"),
@@ -101,7 +101,7 @@ test "set_operations" {
       #|{"x": {"a": "VARCHAR"}, "y": {"a": "VARCHAR"}}
     ),
   )
-  let s = Suite::new("set_operations")
+  let s = Suite("set_operations")
   for
     case in [
       (
@@ -190,7 +190,7 @@ test "set_operation_order_by" {
       #|{"x": [{"a": 3}, {"a": 1}], "y": [{"b": 1}, {"b": 2}]}
     ),
   )
-  let s = Suite::new("set_operation_order_by")
+  let s = Suite("set_operation_order_by")
   for
     case in [
       (
@@ -232,7 +232,7 @@ test "distinct_order_by" {
       #|}
     ),
   )
-  let s = Suite::new("distinct_order_by")
+  let s = Suite("distinct_order_by")
   for
     case in [
       ("SELECT DISTINCT a FROM x ORDER BY a", "[(1,), (2,), (3,)]"),
@@ -373,7 +373,7 @@ test "offset" {
       #|}
     ),
   )
-  let s = Suite::new("offset")
+  let s = Suite("offset")
   for
     case in [
       ("SELECT a FROM x ORDER BY a OFFSET 2", "[(3,), (4,), (5,)]"),

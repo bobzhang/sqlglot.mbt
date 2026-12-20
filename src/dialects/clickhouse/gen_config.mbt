@@ -55,7 +55,7 @@ fn apply_dialect_config(c : @core.DialectConfig) -> Unit {
 
 ///|
 fn apply_parser_config(c : @core.ParserConfig) -> Unit {
-  c.alias_tokens = @core.TokenSet::new([
+  c.alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -313,7 +313,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.func_tokens = @core.TokenSet::new([
+  c.func_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::AND,
@@ -496,7 +496,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XOR,
     @core.TokenType::YEAR,
   ])
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -759,7 +759,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   ])
   c.interval_spans = false
   c.joins_have_equal_precedence = true
-  c.join_kinds = @core.TokenSet::new([
+  c.join_kinds = @core.TokenSet([
     @core.TokenType::ALL,
     @core.TokenType::ANTI,
     @core.TokenType::ANY,
@@ -781,7 +781,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     (@core.TokenType::CURRENT_ROLE, @core.Kind::CurrentRole),
   ])
   c.optional_alias_token_cte = false
-  c.reserved_tokens = @core.TokenSet::new([
+  c.reserved_tokens = @core.TokenSet([
     @core.TokenType::AMP,
     @core.TokenType::BACKSLASH,
     @core.TokenType::CARET,
@@ -815,7 +815,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     "BUCKET", "EXCLUDE", "FOREIGN KEY", "INDEX", "LIKE", "PERIOD", "PRIMARY KEY",
     "TRUNCATE", "UNIQUE",
   ])
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ANALYZE,
     @core.TokenType::APPLY,

@@ -43,7 +43,7 @@ pub(all) struct DialectHooks {
 }
 
 ///|
-pub fn DialectHooks::new() -> DialectHooks {
+pub fn DialectHooks::DialectHooks() -> DialectHooks {
   {
     normalize_identifier: None,
     generate_values_aliases: None,
@@ -68,7 +68,7 @@ pub fn DialectHooks::copy(self : DialectHooks) -> DialectHooks {
 
 ///|
 fn trie_of_keys(m : Map[String, String]) -> Trie {
-  let t = Trie::new()
+  let t = Trie()
   for k, _ in m {
     t.add(k)
   }
@@ -112,15 +112,15 @@ pub fn Dialect::base() -> Dialect {
     parser_fns: base_parser_fns(),
     gen_cfg: base_generator_config(),
     gen_fns: base_generator_fns(),
-    hooks: DialectHooks::new(),
+    hooks: DialectHooks(),
     normalization_strategy: Lowercase,
     version: (2147483647, 0, 0),
     settings: Map([]),
     supported_settings: ["normalization_strategy", "version"],
-    time_trie: Trie::new(),
-    format_trie: Trie::new(),
-    inverse_time_trie: Trie::new(),
-    inverse_format_trie: Trie::new(),
+    time_trie: Trie(),
+    format_trie: Trie(),
+    inverse_time_trie: Trie(),
+    inverse_format_trie: Trie(),
     parent: None,
   }.finalize()
 }

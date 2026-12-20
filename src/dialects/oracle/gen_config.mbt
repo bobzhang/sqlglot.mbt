@@ -67,11 +67,11 @@ fn apply_dialect_config(c : @core.DialectConfig) -> Unit {
 
 ///|
 fn apply_parser_config(c : @core.ParserConfig) -> Unit {
-  c.distinct_tokens = @core.TokenSet::new([
+  c.distinct_tokens = @core.TokenSet([
     @core.TokenType::DISTINCT,
     @core.TokenType::UNIQUE,
   ])
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -342,7 +342,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     (@core.TokenType::SYSTIMESTAMP, @core.Kind::Systimestamp),
   ])
   c.supports_nth_value_from_modifier = true
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -594,7 +594,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::YEAR,
   ])
   c.values_followed_by_paren = false
-  c.window_before_paren_tokens = @core.TokenSet::new([
+  c.window_before_paren_tokens = @core.TokenSet([
     @core.TokenType::KEEP,
     @core.TokenType::OVER,
   ])

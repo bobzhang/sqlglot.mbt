@@ -111,14 +111,14 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     (@core.TokenType::OR, @core.Kind::Or),
     (@core.TokenType::DPIPE, @core.Kind::Or),
   ])
-  c.enum_type_tokens = @core.TokenSet::new([
+  c.enum_type_tokens = @core.TokenSet([
     @core.TokenType::DYNAMIC,
     @core.TokenType::ENUM,
     @core.TokenType::ENUM16,
     @core.TokenType::ENUM8,
     @core.TokenType::SET,
   ])
-  c.func_tokens = @core.TokenSet::new([
+  c.func_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANY,
@@ -322,7 +322,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   ])
   c.string_aliases = true
   c.supports_partition_selection = true
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -573,7 +573,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.type_tokens = @core.TokenSet::new([
+  c.type_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ARRAY,
     @core.TokenType::BIGDECIMAL,

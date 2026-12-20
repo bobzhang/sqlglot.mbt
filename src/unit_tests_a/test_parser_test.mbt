@@ -540,7 +540,7 @@ test "TestParser.test_multi" {
 test "TestParser.test_expression" {
   let t = t()
   let base = @core.base_dialect()
-  let ignore_ = @core.Parser::new(base, error_level=Ignore)
+  let ignore_ = @core.Parser(base, error_level=Ignore)
   t.eqf(
     () => {
       isa(
@@ -559,7 +559,7 @@ test "TestParser.test_expression" {
     true,
   )
   t.eqf(() => isa(Some(ignore_.expression(@core.mk0(Hint))), Hint), true)
-  let default = @core.Parser::new(base, error_level=Raise)
+  let default = @core.Parser(base, error_level=Raise)
   // SKIP: `with self.assertRaises(TypeError): default.expression(exp.Hint(y=""))` --
   // unknown-keyword TypeErrors are a Python UNITTEST-mode-only check.
   t.eqf(
@@ -577,7 +577,7 @@ test "TestParser.test_expression" {
   )
   t.run(() => ignore(default.expression(@core.mk0(Hint)))) |> ignore
   t.eq(default.errors.length(), 2)
-  let warn = @core.Parser::new(base, error_level=Warn)
+  let warn = @core.Parser(base, error_level=Warn)
   t.run(() => ignore(warn.expression(@core.mk0(Hint)))) |> ignore
   t.eq(warn.errors.length(), 1)
   t.done()

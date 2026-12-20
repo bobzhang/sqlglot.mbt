@@ -764,7 +764,7 @@ fn parse_charset_name(p : @core.Parser) -> @core.Expr? raise @core.SqlglotError 
         Some(identifier)
       }
     }
-    None => p.parse_var(tokens=@core.TokenSet::new([BINARY]))
+    None => p.parse_var(tokens=@core.TokenSet([BINARY]))
   }
 }
 

@@ -183,7 +183,7 @@ pub fn Expr::subquery(
 /// `Func.from_arg_list(args)`
 pub fn from_arg_list(kind : Kind, args : Array[Expr]) -> Expr {
   let arg_types = kind.arg_types()
-  let m = Args::new()
+  let m = Args()
   if kind.is_var_len_args() {
     let var_key = kind.var_len_arg_key()
     let mut var_len_index = arg_types.length()
@@ -210,7 +210,7 @@ pub fn from_arg_list(kind : Kind, args : Array[Expr]) -> Expr {
       }
     }
   }
-  Expr::new(kind, m)
+  Expr(kind, m)
 }
 
 ///|

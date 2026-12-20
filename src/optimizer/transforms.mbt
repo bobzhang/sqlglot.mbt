@@ -69,7 +69,7 @@ pub fn explode_projection_to_unnest(
         taken_select_names.insert(name)
       }
       let taken_source_names : @set.Set[String] = @set.Set([])
-      for reference in Scope::new(expression).references() {
+      for reference in Scope(expression).references() {
         taken_source_names.insert(reference.0)
       }
       fn new_name(names : @set.Set[String], name : String) -> String {

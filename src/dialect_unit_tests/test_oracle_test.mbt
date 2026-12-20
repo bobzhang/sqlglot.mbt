@@ -6,7 +6,7 @@ test "TestOracle.test_pivot_syntax_restrictions" {
   let t = t(dialect="oracle")
   let oracle = @core.Dialect::get_or_raise("oracle")
   // qualify qualifies the IN-list in the AST, which must not reach the generated SQL
-  let schema = @optimizer.MappingSchema::new(
+  let schema = @optimizer.MappingSchema(
     schema=@optimizer.schema_from_json_string(
       "{\"t\": {\"id\": \"int\", \"jan\": \"int\", \"feb\": \"int\"}}",
     ),

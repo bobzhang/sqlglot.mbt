@@ -219,7 +219,7 @@ fn apply_dialect_config(c : @core.DialectConfig) -> Unit {
 
 ///|
 fn apply_parser_config(c : @core.ParserConfig) -> Unit {
-  c.alias_tokens = @core.TokenSet::new([
+  c.alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -478,7 +478,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.comment_table_alias_tokens = @core.TokenSet::new([
+  c.comment_table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -727,7 +727,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -1015,7 +1015,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   ])
   c.set_requires_assignment_delimiter = false
   c.string_aliases = true
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -1268,7 +1268,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::YEAR,
   ])
   c.unpivot_value_columns_first = true
-  c.update_alias_tokens = @core.TokenSet::new([
+  c.update_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,

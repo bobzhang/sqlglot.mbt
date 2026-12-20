@@ -66,7 +66,7 @@ fn apply_dialect_config(c : @core.DialectConfig) -> Unit {
 ///|
 fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   c.exponent = Map::from_array([(@core.TokenType::DSTAR, @core.Kind::Pow)])
-  c.func_tokens = @core.TokenSet::new([
+  c.func_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANY,
@@ -244,7 +244,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XOR,
     @core.TokenType::YEAR,
   ])
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -513,7 +513,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     (@core.TokenType::CURRENT_ROLE, @core.Kind::CurrentRole),
   ])
   c.tablesample_csv = true
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,

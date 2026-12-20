@@ -57,7 +57,7 @@ fn apply_dialect_config(c : @core.DialectConfig) -> Unit {
 
 ///|
 fn apply_parser_config(c : @core.ParserConfig) -> Unit {
-  c.cast_column_operators = @core.TokenSet::new([
+  c.cast_column_operators = @core.TokenSet([
     @core.TokenType::COLON_GT,
     @core.TokenType::NCOLON_GT,
   ])

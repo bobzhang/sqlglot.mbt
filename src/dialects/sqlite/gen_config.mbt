@@ -20,7 +20,7 @@ fn apply_dialect_config(c : @core.DialectConfig) -> Unit {
 fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   c.add_join_on_true = true
   c.alter_rename_requires_column = false
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -290,7 +290,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     (@core.TokenType::CURRENT_ROLE, @core.Kind::CurrentRole),
   ])
   c.string_aliases = true
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,

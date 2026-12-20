@@ -25,7 +25,7 @@ let ascii_strings : FixedArray[String] = FixedArray::makei(128, i => {
 })
 
 ///|
-pub fn Token::new(
+pub fn Token::Token(
   token_type : TokenType,
   text : String,
   line~ : Int32 = 1,
@@ -39,22 +39,22 @@ pub fn Token::new(
 
 ///|
 pub fn Token::number(n : Int32) -> Token {
-  Token::new(NUMBER, n.to_string())
+  Token(NUMBER, n.to_string())
 }
 
 ///|
 pub fn Token::string(s : String) -> Token {
-  Token::new(STRING, s)
+  Token(STRING, s)
 }
 
 ///|
 pub fn Token::identifier(s : String) -> Token {
-  Token::new(IDENTIFIER, s)
+  Token(IDENTIFIER, s)
 }
 
 ///|
 pub fn Token::var_(s : String) -> Token {
-  Token::new(VAR, s)
+  Token(VAR, s)
 }
 
 ///|
@@ -192,7 +192,7 @@ pub fn TokenizerSettings::copy(self : TokenizerSettings) -> TokenizerSettings {
     escape_follow_chars_set: Map([]),
     identifier_escapes_set: Map([]),
     comments_map: Map([]),
-    keyword_trie: Trie::new(),
+    keyword_trie: Trie(),
     commands_set: Map([]),
   }
 }
@@ -283,7 +283,7 @@ pub fn TokenizerSettings::finalize(
     cm[self.hint_start] = Some("*/")
   }
   self.comments_map = cm
-  let trie = Trie::new()
+  let trie = Trie()
   fn consider(key : String) -> Unit {
     let mut ok = key.contains(" ")
     if !ok {
@@ -348,7 +348,7 @@ pub struct Tokenizer {
 let nul : Char = '\u{10FFFF}'
 
 ///|
-pub fn Tokenizer::new(
+pub fn Tokenizer::Tokenizer(
   settings : TokenizerSettings,
   numbers_can_be_underscore_separated~ : Bool = false,
   identifiers_can_start_with_digit~ : Bool = false,

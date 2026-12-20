@@ -69,7 +69,7 @@ test "planner fixtures" {
         mapping~,
         leave_tables_isolated=true,
       )
-      canonical(@planner.Plan::new(optimized).root, 0)
+      canonical(@planner.Plan(optimized).root, 0)
     } catch {
       err => "ERROR: \{err}"
     }

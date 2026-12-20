@@ -58,7 +58,7 @@ test "subqueries" {
       #|}
     ),
   )
-  let s = Suite::new("subqueries")
+  let s = Suite("subqueries")
   for
     case in [
       (
@@ -147,10 +147,10 @@ fn optimize_for_plan(
 ) -> @planner.Plan raise {
   let e = @optimizer.optimize(
     @sqlglot.parse_one(sql),
-    schema=@optimizer.MappingSchema::new(schema~),
+    schema=@optimizer.MappingSchema(schema~),
     leave_tables_isolated=true,
   )
-  @planner.Plan::new(e)
+  @planner.Plan(e)
 }
 
 ///|
@@ -180,7 +180,7 @@ test "subquery_memoization" {
       ),
     ] {
     let (sql, expected_plans) = case
-    let executor = @executor.PythonExecutor::new(
+    let executor = @executor.PythonExecutor(
       tables=@executor.ensure_tables(Some(tables)),
     )
     executor.execute(optimize_for_plan(sql, schema)) |> ignore
@@ -206,7 +206,7 @@ test "subquery_execution_does_not_mutate_the_plan" {
     schema,
   )
   let before = @core.expr_to_sql(plan.expression)
-  @executor.PythonExecutor::new(tables=@executor.ensure_tables(Some(tables))).execute(
+  @executor.PythonExecutor(tables=@executor.ensure_tables(Some(tables))).execute(
     plan,
   )
   |> ignore
@@ -360,7 +360,7 @@ test "correlated_exists_over_scalar_aggregate" {
     ),
   )
   let all_rows = "[1, 2, None]"
-  let s = Suite::new("correlated_exists_over_scalar_aggregate")
+  let s = Suite("correlated_exists_over_scalar_aggregate")
   for
     case in [
       (
@@ -496,7 +496,7 @@ test "in_any_subquery_without_a_from" {
       #|{"x": [{"a": 1}, {"a": 2}, {"a": None}]}
     ),
   )
-  let s = Suite::new("in_any_subquery_without_a_from")
+  let s = Suite("in_any_subquery_without_a_from")
   for
     case in [
       ("SELECT x.a FROM x WHERE x.a IN (SELECT 1)", "[(1,)]"),

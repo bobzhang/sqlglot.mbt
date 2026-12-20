@@ -224,7 +224,7 @@ pub struct TypeAnnotator {
 }
 
 ///|
-pub fn TypeAnnotator::new(
+pub fn TypeAnnotator::TypeAnnotator(
   schema : MappingSchema,
   expression_metadata? : ExprMetadata,
   coerces_to? : Map[@core.DType, @set.Set[@core.DType]],
@@ -276,12 +276,9 @@ pub fn annotate_types(
   overwrite_types~ : Bool = true,
 ) -> @core.Expr raise @core.SqlglotError {
   let schema = ensure_schema(schema?, dialect?)
-  TypeAnnotator::new(
-    schema,
-    expression_metadata?,
-    coerces_to?,
-    overwrite_types~,
-  ).annotate(expression)
+  TypeAnnotator(schema, expression_metadata?, coerces_to?, overwrite_types~).annotate(
+    expression,
+  )
 }
 
 ///|

@@ -10,7 +10,7 @@ fn schema_of(
     Some(d) => Some(@core.Dialect::get_or_raise(d))
     None => None
   }
-  @optimizer.MappingSchema::new(
+  @optimizer.MappingSchema(
     schema=@optimizer.schema_from_json_string(json),
     dialect?,
     normalize~,
@@ -131,7 +131,7 @@ test "schema: test_schema_catalog" {
 
 ///|
 test "schema: test_schema_add_table_with_and_without_mapping" {
-  let schema = @optimizer.MappingSchema::new()
+  let schema = @optimizer.MappingSchema()
   let test_ = @core.to_table("test")
   schema.add_table(test_)
   debug_inspect(schema.column_names(test_), content="[]")
@@ -189,7 +189,7 @@ test "schema: test_schema_get_column_type" {
   )
   assert_type(schema.get_column_type_str(@core.to_table("a.b.c"), "d"), VARCHAR)
   let int_type = @core.parse_one("INT", into=[DataType])
-  let schema = @optimizer.MappingSchema::new(schema={
+  let schema = @optimizer.MappingSchema(schema={
     "foo": Dict({ "bar": DataType(int_type) }),
   })
   assert_type(schema.get_column_type_str(@core.to_table("foo"), "bar"), INT)
@@ -231,7 +231,7 @@ test "schema: test_schema_normalization" {
   )
 
   // add_table normalizes both the table and the column names to be added / updated
-  let schema = @optimizer.MappingSchema::new()
+  let schema = @optimizer.MappingSchema()
   schema.add_table_str("Foo", column_types={
     "SomeColumn": Type("INT"),
     "\"SomeColumn\"": Type("DOUBLE"),
@@ -362,7 +362,7 @@ test "schema: test_same_number_of_qualifiers" {
     () => schema.add_table_str("z", column_types={ "c2": Type("int") }),
     "Table z must match the schema's nesting level: 2.",
   )
-  let schema = @optimizer.MappingSchema::new()
+  let schema = @optimizer.MappingSchema()
   schema.add_table_str("x.y", column_types={ "c1": Type("int") })
   expect_schema_error(
     () => schema.add_table_str("z", column_types={ "c2": Type("int") }),

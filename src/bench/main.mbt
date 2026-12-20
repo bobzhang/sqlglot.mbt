@@ -72,7 +72,7 @@ fn time_qualify_steps(
   n : Int32,
   parsed : @core.Expr,
 ) -> Unit raise {
-  let schema = @optimizer.MappingSchema::new()
+  let schema = @optimizer.MappingSchema()
   let mut e = parsed.copy()
   let step = (label : String, f : () -> @core.Expr raise) => {
     let t = @timing.monotonic_clock_start()

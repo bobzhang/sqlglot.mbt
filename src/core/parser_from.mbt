@@ -1207,7 +1207,7 @@ pub fn Parser::parse_table_sample_base(
   let mut percent : Expr? = None
   let mut size : Expr? = None
   let mut seed : Value? = None
-  let mut method_ = self.parse_var(tokens=TokenSet::new([ROW]), upper=true)
+  let mut method_ = self.parse_var(tokens=TokenSet([ROW]), upper=true)
   let matched_l_paren = self.match_(L_PAREN)
   let mut num : Expr? = None
   let mut expressions : Array[Expr]? = None

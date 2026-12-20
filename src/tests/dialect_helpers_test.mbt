@@ -238,7 +238,7 @@ test "dialect helpers: date and time" {
 
 ///|
 test "dialect helpers: parser builders" {
-  let p = @core.Parser::new(@core.base_dialect())
+  let p = @core.Parser(@core.base_dialect())
   let g = gen_base()
   let args = [@core.parse_one("x")]
   inspect(
@@ -386,7 +386,7 @@ test "dialect helpers: more generator helpers" {
 ///|
 test "dialect helpers: more parser builders" {
   let d = @core.base_dialect()
-  let p = @core.Parser::new(d)
+  let p = @core.Parser(d)
   let g = gen_base()
   let e = (sql : String) => @core.parse_one(sql)
   inspect(

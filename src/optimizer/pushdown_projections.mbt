@@ -63,7 +63,7 @@ priv struct DepNode {
 let dep_node_counter : Ref[Int32] = Ref(0)
 
 ///|
-fn DepNode::new() -> DepNode {
+fn DepNode::DepNode() -> DepNode {
   dep_node_counter.val += 1
   { id: dep_node_counter.val, required_by: 0L, dependencies: [], }
 }
@@ -133,7 +133,7 @@ pub fn projection_reachability(
       )
     }
     scopes_by_expression[query.uid] = scope
-    let scope_node = DepNode::new()
+    let scope_node = DepNode()
     scope_nodes[scope.id] = scope_node
     owners[query.uid] = scope_node
     if query.kind.is_a(SetOperation) {
@@ -151,7 +151,7 @@ pub fn projection_reachability(
         []
       }
     }
-    let outputs = output_names[scope.id].map(_ => DepNode::new())
+    let outputs = output_names[scope.id].map(_ => DepNode())
     output_nodes[scope.id] = outputs
     let by_name : Map[String, Array[DepNode]] = Map([])
     outputs_by_name[scope.id] = by_name

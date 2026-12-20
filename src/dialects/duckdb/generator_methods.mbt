@@ -1,7 +1,7 @@
 // Port of the `*_sql` method overrides of DuckDBGenerator (sqlglot/generators/duckdb.py).
 
 ///|
-let zipf_template : Template = Template::new(
+let zipf_template : Template = Template(
   (
     #|WITH rand AS (SELECT :random_expr AS r),
     #|weights AS (
@@ -19,17 +19,17 @@ let zipf_template : Template = Template::new(
 )
 
 ///|
-let normal_template : Template = Template::new(
+let normal_template : Template = Template(
   ":mean + (:stddev * SQRT(-2 * LN(GREATEST(:u1, 1e-10))) * COS(2 * PI() * :u2))",
 )
 
 ///|
-let seeded_random_template : Template = Template::new(
+let seeded_random_template : Template = Template(
   "(ABS(HASH(:seed)) % 1000000) / 1000000.0",
 )
 
 ///|
-let mapcat_template : Template = Template::new(
+let mapcat_template : Template = Template(
   (
     #|CASE
     #|    WHEN :map1 IS NULL OR :map2 IS NULL THEN NULL
@@ -42,7 +42,7 @@ let mapcat_template : Template = Template::new(
 )
 
 ///|
-let bitmap_construct_agg_template : Template = Template::new(
+let bitmap_construct_agg_template : Template = Template(
   (
     #|SELECT CASE
     #|    WHEN l IS NULL OR LENGTH(l) = 0 THEN NULL
@@ -61,7 +61,7 @@ let bitmap_construct_agg_template : Template = Template::new(
 )
 
 ///|
-let randstr_template : Template = Template::new(
+let randstr_template : Template = Template(
   (
     $|SELECT LISTAGG(
     $|    SUBSTRING(
@@ -79,7 +79,7 @@ let randstr_template : Template = Template::new(
 )
 
 ///|
-let minhash_template : Template = Template::new(
+let minhash_template : Template = Template(
   (
     #|SELECT JSON_OBJECT('state', LIST(min_h ORDER BY seed), 'type', 'minhash', 'version', 1)
     #|FROM (
@@ -90,7 +90,7 @@ let minhash_template : Template = Template::new(
 )
 
 ///|
-let minhash_combine_template : Template = Template::new(
+let minhash_combine_template : Template = Template(
   (
     #|SELECT JSON_OBJECT('state', LIST(min_h ORDER BY idx), 'type', 'minhash', 'version', 1)
     #|FROM (
@@ -106,7 +106,7 @@ let minhash_combine_template : Template = Template::new(
 )
 
 ///|
-let approximate_similarity_template : Template = Template::new(
+let approximate_similarity_template : Template = Template(
   (
     #|SELECT CAST(SUM(CASE WHEN num_distinct = 1 THEN 1 ELSE 0 END) AS DOUBLE) / COUNT(*)
     #|FROM (
@@ -122,7 +122,7 @@ let approximate_similarity_template : Template = Template::new(
 )
 
 ///|
-let arrays_zip_template : Template = Template::new(
+let arrays_zip_template : Template = Template(
   (
     #|CASE WHEN :null_check THEN NULL
     #|WHEN :all_empty_check THEN [:empty_struct]
@@ -132,7 +132,7 @@ let arrays_zip_template : Template = Template::new(
 )
 
 ///|
-let uuid_v5_template : Template = Template::new(
+let uuid_v5_template : Template = Template(
   (
     #|(SELECT
     #|    LOWER(
@@ -149,7 +149,7 @@ let uuid_v5_template : Template = Template::new(
 )
 
 ///|
-let array_bag_template : Template = Template::new(
+let array_bag_template : Template = Template(
   (
     #|CASE
     #|    WHEN :arr1 IS NULL OR :arr2 IS NULL THEN NULL
@@ -165,17 +165,17 @@ let array_bag_template : Template = Template::new(
 )
 
 ///|
-let array_except_condition : Template = Template::new(
+let array_except_condition : Template = Template(
   "LEN(LIST_FILTER(:arr1[1:pair[1]], e -> e IS NOT DISTINCT FROM pair[0])) > LEN(LIST_FILTER(:arr2, e -> e IS NOT DISTINCT FROM pair[0]))",
 )
 
 ///|
-let array_intersection_condition : Template = Template::new(
+let array_intersection_condition : Template = Template(
   "LEN(LIST_FILTER(:arr1[1:pair[1]], e -> e IS NOT DISTINCT FROM pair[0])) <= LEN(LIST_FILTER(:arr2, e -> e IS NOT DISTINCT FROM pair[0]))",
 )
 
 ///|
-let array_except_set_template : Template = Template::new(
+let array_except_set_template : Template = Template(
   (
     #|CASE
     #|    WHEN :arr1 IS NULL OR :arr2 IS NULL THEN NULL
@@ -188,7 +188,7 @@ let array_except_set_template : Template = Template::new(
 )
 
 ///|
-let in_unnest_template : Template = Template::new(
+let in_unnest_template : Template = Template(
   (
     #|CASE
     #|    WHEN :arr IS NULL OR ARRAY_LENGTH(:arr) = 0 THEN FALSE
@@ -200,7 +200,7 @@ let in_unnest_template : Template = Template::new(
 )
 
 ///|
-let strtok_to_array_template : Template = Template::new(
+let strtok_to_array_template : Template = Template(
   (
     #|CASE WHEN :delimiter IS NULL THEN NULL
     #|ELSE LIST_FILTER(
@@ -211,7 +211,7 @@ let strtok_to_array_template : Template = Template::new(
 )
 
 ///|
-let strtok_template : Template = Template::new(
+let strtok_template : Template = Template(
   (
     #|CASE
     #|    WHEN :delimiter = '' AND :string = '' THEN NULL

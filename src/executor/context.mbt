@@ -17,7 +17,7 @@ pub struct Context {
 ///|
 /// Builds a context. Entries of `tables` with the same name replace earlier ones (as in
 /// a Python dict); `outer` are the readers of an enclosing query.
-pub fn Context::new(
+pub fn Context::Context(
   tables : Array[(String?, Table)],
   env~ : Map[String, Value] = {},
   outer? : Map[String?, Reader],

@@ -1594,7 +1594,7 @@ pub fn Generator::explodinggenerateseries_sql(
   self : Generator,
   expression : Expr,
 ) -> String raise SqlglotError {
-  let generate_series = Expr::new(
+  let generate_series = Expr(
     GenerateSeries,
     Args::from_iter(expression.args.iter()),
   )

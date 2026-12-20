@@ -49,7 +49,7 @@ test "TestAthena.test_max_nodes" {
 test "TestAthena.test_qualify" {
   let t = t(dialect="athena")
   let d = @core.Dialect::get_or_raise("athena")
-  let schema = @optimizer.MappingSchema::new(
+  let schema = @optimizer.MappingSchema(
     schema=@optimizer.schema_from_json_string(
       "{\"MyTable\": {\"MyCol\": \"INT\"}}",
     ),

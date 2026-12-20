@@ -445,9 +445,7 @@ fn parse_using_property(
 fn parse_partition_and_order(
   p : @core.Parser,
 ) -> (Array[@core.Expr], @core.Expr?) raise @core.SqlglotError {
-  let partition = if p.match_set(
-      @core.TokenSet::new([PARTITION_BY, DISTRIBUTE_BY]),
-    ) {
+  let partition = if p.match_set(@core.TokenSet([PARTITION_BY, DISTRIBUTE_BY])) {
     p.parse_csv(() => p.parse_assignment())
   } else {
     []

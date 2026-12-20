@@ -406,7 +406,7 @@ pub fn base_tokenizer_settings_raw() -> TokenizerSettings {
     identifier_escapes_set: Map([]),
     comments_map: Map([]),
     commands_set: Map([]),
-    keyword_trie: Trie::new(),
+    keyword_trie: Trie(),
   }
 }
 
@@ -481,6 +481,6 @@ pub fn base_jsonpath_tokenizer_settings_raw() -> TokenizerSettings {
     identifier_escapes_set: Map([]),
     comments_map: Map([]),
     commands_set: Map([]),
-    keyword_trie: Trie::new(),
+    keyword_trie: Trie(),
   }
 }

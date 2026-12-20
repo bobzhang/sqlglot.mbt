@@ -180,7 +180,7 @@ pub fn parse_json_path(
   path : String,
   dialect : Dialect,
 ) -> Expr raise SqlglotError {
-  let tokenizer = Tokenizer::new(
+  let tokenizer = Tokenizer(
     dialect.jsonpath_tokenizer,
     numbers_can_be_underscore_separated=dialect.cfg.numbers_can_be_underscore_separated,
     identifiers_can_start_with_digit=dialect.cfg.identifiers_can_start_with_digit,

@@ -79,7 +79,7 @@ test "fixture: test_executor cases" {
     time: { hour: 12, minute: 0, second: 0, microsecond: 0, },
     tz: None,
   }
-  let s = Suite::new("fixture test_executor cases")
+  let s = Suite("fixture test_executor cases")
   with_now(now, () => {
     for case in executor_cases {
       let (sql, schema, tables, dialect, kind, x, y, ordered) = case
@@ -158,7 +158,7 @@ fn tpcds_data() -> Map[String, @executor.Table] raise {
       let fields = split_fields(line)
       rows.push(fields.mapi((i, v) => typed_field(codes[i], v)))
     }
-    out[name] = @executor.Table::new(columns~, rows~)
+    out[name] = @executor.Table(columns~, rows~)
   }
   out
 }
@@ -167,7 +167,7 @@ fn tpcds_data() -> Map[String, @executor.Table] raise {
 test "fixture: tpc-ds" {
   let data = tpcds_data()
   let schema = @optimizer.schema_from_json_string(tpcds_schema_json)
-  let s = Suite::new("fixture tpc-ds")
+  let s = Suite("fixture tpc-ds")
   for case in tpcds_cases {
     let (number, sql, kind, x, y, ordered) = case
     s.check("tpc-ds \{number}", () => {

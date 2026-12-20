@@ -32,7 +32,7 @@ fn build_chain(spec : String) -> @core.Expr {
 
 ///|
 test "deep: unary and parenthesis chains generate like Python" {
-  let r = Report::new("deep chains")
+  let r = Report("deep chains")
   for row in deep_chains {
     let (spec, pretty, expected) = row
     let e = build_chain(spec)

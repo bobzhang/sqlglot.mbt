@@ -164,8 +164,8 @@ pub struct CopyBudget {
   min_copy_budget : Int32
   mut remaining : Int32?
 }
+pub fn CopyBudget::CopyBudget(@core.Expr, max_copy_factor? : Int32?, min_copy_budget? : Int32) -> Self
 pub fn CopyBudget::consume(Self, Scope, Scope, String) -> Bool
-pub fn CopyBudget::new(@core.Expr, max_copy_factor? : Int32?, min_copy_budget? : Int32) -> Self
 
 pub struct MappingSchema {
   mut mapping : Map[String, SchemaNode]
@@ -175,6 +175,7 @@ pub struct MappingSchema {
   dialect : @core.Dialect
   // private fields
 }
+pub fn MappingSchema::MappingSchema(schema? : Map[String, SchemaNode], visible? : Map[String, SchemaNode], dialect? : @core.Dialect, normalize? : Bool, udf_mapping? : Map[String, SchemaNode]) -> Self raise @core.SqlglotError
 pub fn MappingSchema::add_table(Self, @core.Expr, column_mapping? : Map[String, SchemaNode], dialect? : @core.Dialect, normalize? : Bool, match_depth? : Bool) -> Unit raise @core.SqlglotError
 pub fn MappingSchema::add_table_str(Self, String, columns? : Array[String], column_types? : Map[String, SchemaNode], dialect? : @core.Dialect, normalize? : Bool, match_depth? : Bool) -> Unit raise @core.SqlglotError
 pub fn MappingSchema::column_names(Self, @core.Expr, only_visible? : Bool, dialect? : @core.Dialect, normalize? : Bool) -> Array[String] raise @core.SqlglotError
@@ -189,7 +190,6 @@ pub fn MappingSchema::get_column_type_str(Self, @core.Expr, String, dialect? : @
 pub fn MappingSchema::get_udf_type(Self, @core.Expr, dialect? : @core.Dialect, normalize? : Bool) -> @core.Expr raise @core.SqlglotError
 pub fn MappingSchema::get_udf_type_str(Self, String, dialect? : @core.Dialect, normalize? : Bool) -> @core.Expr raise @core.SqlglotError
 pub fn MappingSchema::has_column(Self, @core.Expr, @core.Expr, dialect? : @core.Dialect, normalize? : Bool) -> Bool raise @core.SqlglotError
-pub fn MappingSchema::new(schema? : Map[String, SchemaNode], visible? : Map[String, SchemaNode], dialect? : @core.Dialect, normalize? : Bool, udf_mapping? : Map[String, SchemaNode]) -> Self raise @core.SqlglotError
 pub fn MappingSchema::normalize_table(Self, @core.Expr, dialect? : @core.Dialect, normalize? : Bool) -> @core.Expr
 pub fn MappingSchema::supported_table_args(Self) -> Array[String] raise @core.SqlglotError
 
@@ -229,13 +229,13 @@ pub struct Resolver {
   dialect : @core.Dialect
   // private fields
 }
+pub fn Resolver::Resolver(Scope, MappingSchema, infer_schema? : Bool) -> Self
 pub fn Resolver::all_columns(Self) -> @set.Set[String] raise @core.SqlglotError
 pub fn Resolver::get_source_columns(Self, String, only_visible? : Bool) -> Array[String] raise @core.SqlglotError
 pub fn Resolver::get_source_columns_from_set_op(Self, @core.Expr) -> Array[String] raise @core.SqlglotError
 pub fn Resolver::get_table(Self, @core.Expr) -> @core.Expr? raise @core.SqlglotError
 pub fn Resolver::get_table_by_name(Self, String) -> @core.Expr? raise @core.SqlglotError
 pub fn Resolver::has_unknown_sources(Self) -> Bool raise @core.SqlglotError
-pub fn Resolver::new(Scope, MappingSchema, infer_schema? : Bool) -> Self
 pub fn Resolver::outer_resolvers(Self) -> Array[Self]
 
 pub(all) enum Rule {
@@ -288,6 +288,7 @@ pub struct Scope {
   can_be_correlated : Bool
   // private fields
 }
+pub fn Scope::Scope(@core.Expr, sources? : Map[String, Source], outer_columns? : Array[String], parent? : Self, scope_type? : ScopeType, lateral_sources? : Map[String, Source], cte_sources? : Map[String, Source], can_be_correlated? : Bool) -> Self
 pub fn Scope::add_source(Self, String, Source) -> Unit
 pub fn Scope::branch(Self, @core.Expr, ScopeType, sources? : Map[String, Source], cte_sources? : Map[String, Source], lateral_sources? : Map[String, Source], outer_columns? : Array[String]) -> Self
 pub fn Scope::clear_cache(Self) -> Unit
@@ -309,7 +310,6 @@ pub fn Scope::is_udtf(Self) -> Bool
 pub fn Scope::join_hints(Self) -> Array[@core.Expr]
 pub fn Scope::key(Self) -> Int32
 pub fn Scope::local_columns(Self) -> Array[@core.Expr]
-pub fn Scope::new(@core.Expr, sources? : Map[String, Source], outer_columns? : Array[String], parent? : Self, scope_type? : ScopeType, lateral_sources? : Map[String, Source], cte_sources? : Map[String, Source], can_be_correlated? : Bool) -> Self
 pub fn Scope::pivots(Self) -> Array[@core.Expr]
 pub fn Scope::ref_count(Self) -> Map[Int32, Int32]
 pub fn Scope::references(Self) -> Array[(String, @core.Expr)]
@@ -351,8 +351,8 @@ pub struct Simplifier {
   annotate_new_expressions : Bool
   annotator : TypeAnnotator
 }
+pub fn Simplifier::Simplifier(dialect? : @core.Dialect, annotate_new_expressions? : Bool) -> Self
 pub fn Simplifier::absorb_and_eliminate(Self, @core.Expr, Bool) -> @core.Expr raise @core.SqlglotError
-pub fn Simplifier::new(dialect? : @core.Dialect, annotate_new_expressions? : Bool) -> Self
 pub fn Simplifier::remove_complements(Self, @core.Expr, Bool) -> @core.Expr raise @core.SqlglotError
 pub fn Simplifier::rewrite_between(Self, @core.Expr) -> @core.Expr raise @core.SqlglotError
 pub fn Simplifier::simplify(Self, @core.Expr, constant_propagation? : Bool, coalesce_simplification? : Bool) -> @core.Expr raise @core.SqlglotError
@@ -391,6 +391,7 @@ pub struct TypeAnnotator {
   binary_coercions : Map[(@core.DType, @core.DType), (@core.Expr, @core.Expr) -> TType?]
   // private fields
 }
+pub fn TypeAnnotator::TypeAnnotator(MappingSchema, expression_metadata? : Map[@core.Kind, TypeSpec], coerces_to? : Map[@core.DType, @set.Set[@core.DType]], binary_coercions? : Map[(@core.DType, @core.DType), (@core.Expr, @core.Expr) -> TType?], overwrite_types? : Bool) -> Self
 pub fn TypeAnnotator::annotate(Self, @core.Expr, annotate_scope? : Bool) -> @core.Expr raise @core.SqlglotError
 pub fn TypeAnnotator::annotate_binary(Self, @core.Expr) -> Unit raise @core.SqlglotError
 pub fn TypeAnnotator::annotate_bracket(Self, @core.Expr) -> Unit
@@ -412,7 +413,6 @@ pub fn TypeAnnotator::annotate_unnest(Self, @core.Expr) -> Unit
 pub fn TypeAnnotator::annotate_within_group(Self, @core.Expr) -> Unit
 pub fn TypeAnnotator::clear(Self) -> Unit
 pub fn TypeAnnotator::maybe_coerce(Self, TType, TType) -> TType
-pub fn TypeAnnotator::new(MappingSchema, expression_metadata? : Map[@core.Kind, TypeSpec], coerces_to? : Map[@core.DType, @set.Set[@core.DType]], binary_coercions? : Map[(@core.DType, @core.DType), (@core.Expr, @core.Expr) -> TType?], overwrite_types? : Bool) -> Self
 pub fn TypeAnnotator::set_dtype(Self, @core.Expr, @core.DType) -> Unit
 pub fn TypeAnnotator::set_type(Self, @core.Expr, TType?) -> Unit
 pub fn TypeAnnotator::set_type_expr(Self, @core.Expr, @core.Expr?) -> Unit

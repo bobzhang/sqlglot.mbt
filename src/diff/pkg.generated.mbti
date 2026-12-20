@@ -17,8 +17,8 @@ pub struct ChangeDistiller {
   dialect : @core.Dialect
   // private fields
 }
+pub fn ChangeDistiller::ChangeDistiller(f? : Double, t? : Double, dialect? : @core.Dialect) -> Self
 pub fn ChangeDistiller::diff(Self, @core.Expr, @core.Expr, matchings? : Array[(@core.Expr, @core.Expr)], delta_only? : Bool) -> Array[Edit]
-pub fn ChangeDistiller::new(f? : Double, t? : Double, dialect? : @core.Dialect) -> Self
 
 pub(all) enum Edit {
   Insert(@core.Expr)

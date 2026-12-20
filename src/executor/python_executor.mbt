@@ -46,7 +46,7 @@ pub struct PythonExecutor {
 ///|
 /// Creates an executor. `env` adds or overrides functions available to the generated
 /// code.
-pub fn PythonExecutor::new(
+pub fn PythonExecutor::PythonExecutor(
   env~ : Map[String, Value] = {},
   tables? : Tables,
 ) -> PythonExecutor raise @core.SqlglotError {
@@ -59,7 +59,7 @@ pub fn PythonExecutor::new(
   }
   let tables = match tables {
     Some(t) => t
-    None => Tables::new({})
+    None => Tables({})
   }
   let self = {
     generator: @core.Generator::new(
@@ -324,9 +324,7 @@ fn PythonExecutor::register_subquery(
     None => {
       let n = "_sq_\{self.subquery_plans.length()}"
       self.plan_names_by_sql[sql] = n
-      self.subquery_plans.push(
-        (n, { plan: @planner.Plan::new(query), cache: {}, }),
-      )
+      self.subquery_plans.push((n, { plan: @planner.Plan(query), cache: {}, }))
       n
     }
   }
@@ -437,12 +435,12 @@ pub fn PythonExecutor::context(
   self : PythonExecutor,
   tables : Array[(String?, Table)],
 ) -> Context {
-  Context::new(tables, env=self.env, outer?=self.outer_scope)
+  Context(tables, env=self.env, outer?=self.outer_scope)
 }
 
 ///|
 fn table_of_exprs(expressions : Array[@core.Expr]) -> Table {
-  Table::new(columns=expressions.map(e => e.alias_or_name()))
+  Table(columns=expressions.map(e => e.alias_or_name()))
 }
 
 ///|
@@ -486,7 +484,7 @@ fn PythonExecutor::project_and_filter(
   table_iter : RowIter,
 ) -> Table raise {
   let sink = if step.projections.is_empty() {
-    Table::new(columns=context.columns())
+    Table(columns=context.columns())
   } else {
     table_of_exprs(step.projections)
   }
@@ -516,7 +514,7 @@ fn PythonExecutor::project_and_filter(
 ///|
 fn PythonExecutor::static_(self : PythonExecutor) -> (Context, RowIter) {
   let mut done = false
-  let reader = RowReader::new(columns=[])
+  let reader = RowReader(columns=[])
   (
     self.context([]),
     {
@@ -621,7 +619,7 @@ fn PythonExecutor::join(
         Some(
           self.context(
             column_ranges.map(r => {
-              (r.0, Table::new(columns=combined, column_range=r.1))
+              (r.0, Table(columns=combined, column_range=r.1))
             }),
           ),
         )
@@ -639,10 +637,7 @@ fn PythonExecutor::join(
     }
     source_context = self.context(
       column_ranges.map(r => {
-        (
-          r.0,
-          Table::new(columns=table.columns, rows=table.rows, column_range=r.1),
-        )
+        (r.0, Table(columns=table.columns, rows=table.rows, column_range=r.1))
       }),
     )
   }
@@ -661,7 +656,7 @@ fn PythonExecutor::join(
       source_context.tables.map(kv => {
         (
           kv.0,
-          Table::new(
+          Table(
             columns=kv.1.columns,
             rows=sink.rows,
             column_range?=kv.1.column_range,
@@ -708,9 +703,7 @@ fn PythonExecutor::nested_loop_join(
   condition : Code?,
   condition_context : Context?,
 ) -> Table raise {
-  let table = Table::new(
-    columns=source_context.columns() + join_context.columns(),
-  )
+  let table = Table(columns=source_context.columns() + join_context.columns())
   let source_rows = source_context.table().rows
   let join_rows = join_context.table().rows
   let matched_source : Map[Int32, Unit] = Map([])
@@ -773,9 +766,7 @@ fn PythonExecutor::hash_join(
     }
     index += 1
   })
-  let table = Table::new(
-    columns=source_context.columns() + join_context.columns(),
-  )
+  let table = Table(columns=source_context.columns() + join_context.columns())
   let matched_source : Map[Int32, Unit] = Map([])
   let matched_join : Map[Int32, Unit] = Map([])
   for group in results {
@@ -855,9 +846,7 @@ fn PythonExecutor::aggregate(
   let operands = self.generate_tuple(step.operands)
   let mut context = context
   if !operands.is_empty() {
-    let operand_table = Table::new(
-      columns=table_of_exprs(step.operands).columns,
-    )
+    let operand_table = Table(columns=table_of_exprs(step.operands).columns)
     let ctx = context
     ctx.each(_ => operand_table.append(ctx.eval_tuple(operands)))
     let rows = context.table().rows
@@ -867,7 +856,7 @@ fn PythonExecutor::aggregate(
     }
     let width = context.columns().length()
     context.add_columns(operand_table.columns)
-    let operand_table = Table::new(
+    let operand_table = Table(
       columns=context.columns(),
       rows=context.table().rows,
       column_range=(width, width + operand_table.columns.length()),
@@ -879,7 +868,7 @@ fn PythonExecutor::aggregate(
   let mut start = 0
   let mut end = 1
   let length = context.table().rows.length()
-  let table = Table::new(
+  let table = Table(
     columns=step.group.map(kv => kv.0) +
       step.aggregations.map(e => e.alias_or_name()),
   )
@@ -953,7 +942,7 @@ fn PythonExecutor::sort(
   let projection_columns = step.projections.map(p => p.alias_or_name())
   let context_columns = context.columns()
   let all_columns = context_columns + projection_columns
-  let sink = Table::new(columns=all_columns)
+  let sink = Table(columns=all_columns)
   context.each(reader => {
     sink.append(reader.row + context.eval_tuple(projections))
   })
@@ -978,7 +967,7 @@ fn PythonExecutor::sort(
       slice_values(row, context_columns.length(), all_columns.length())
     })
   }
-  let output = Table::new(
+  let output = Table(
     columns=if projection_columns.is_empty() {
       context_columns
     } else {
@@ -1005,7 +994,7 @@ fn PythonExecutor::set_operation(
 ) -> Context raise {
   let left = context.get_table(Some(step.left))
   let right = context.get_table(Some(step.right))
-  let sink = Table::new(columns=left.columns)
+  let sink = Table(columns=left.columns)
   let op = step.op.unwrap()
   if op.is_a(Intersect) || op.is_a(Except) {
     let right_counts : Map[String, Int32] = Map([])

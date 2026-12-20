@@ -334,7 +334,7 @@ let make_interval_kwargs : Array[String] = [
 ]
 
 ///|
-let dashed_table_part_follow_tokens : @core.TokenSet = @core.TokenSet::new([
+let dashed_table_part_follow_tokens : @core.TokenSet = @core.TokenSet([
   @core.TokenType::DOT,
   L_PAREN,
   R_PAREN,

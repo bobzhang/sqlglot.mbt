@@ -22,14 +22,14 @@ pub extend TrieResult with Eq::{not_equal, equal}
 pub extend TrieResult with Debug::{to_repr}
 
 ///|
-pub fn Trie::new() -> Trie {
+pub fn Trie::Trie() -> Trie {
   { children: Map([]), terminal: false, }
 }
 
 ///|
 /// Creates a new trie out of a collection of keywords.
 pub fn new_trie(keywords : Iter[String]) -> Trie {
-  let trie = Trie::new()
+  let trie = Trie()
   for key in keywords {
     trie.add(key)
   }
@@ -43,7 +43,7 @@ pub fn Trie::add(self : Trie, key : String) -> Unit {
     current = match current.children.get(c) {
       Some(t) => t
       None => {
-        let t = Trie::new()
+        let t = Trie()
         current.children[c] = t
         t
       }

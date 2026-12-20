@@ -8,7 +8,7 @@ pub fn simplify(
   coalesce_simplification~ : Bool = false,
   dialect? : @core.Dialect,
 ) -> @core.Expr raise @core.SqlglotError {
-  Simplifier::new(dialect?).simplify(
+  Simplifier(dialect?).simplify(
     expression,
     constant_propagation~,
     coalesce_simplification~,
@@ -23,18 +23,18 @@ pub struct Simplifier {
 }
 
 ///|
-pub fn Simplifier::new(
+pub fn Simplifier::Simplifier(
   dialect? : @core.Dialect,
   annotate_new_expressions~ : Bool = true,
 ) -> Simplifier {
   let dialect = get_dialect(dialect)
-  let schema = MappingSchema::new(dialect~) catch {
+  let schema = MappingSchema(dialect~) catch {
     _ => abort("unreachable: empty schema")
   }
   {
     dialect,
     annotate_new_expressions,
-    annotator: TypeAnnotator::new(schema, overwrite_types=false),
+    annotator: TypeAnnotator(schema, overwrite_types=false),
   }
 }
 
@@ -487,7 +487,7 @@ priv struct ExprSet {
 }
 
 ///|
-fn ExprSet::new() -> ExprSet {
+fn ExprSet::ExprSet() -> ExprSet {
   { items: [], index: {}, }
 }
 
@@ -529,7 +529,7 @@ fn ExprSet::add(self : ExprSet, x : @core.Expr) -> Int32 {
 
 ///|
 fn ExprSet::of(xs : Array[@core.Expr]) -> ExprSet {
-  let s = ExprSet::new()
+  let s = ExprSet()
   for x in xs {
     s.add(x) |> ignore
   }
@@ -793,7 +793,7 @@ pub fn Simplifier::absorb_and_eliminate(
     let ops = expression.flatten().collect()
     let op_set = ExprSet::of(ops)
     // defaultdict(list) keyed by expression (hashed lookups)
-    let subop_keys = ExprSet::new()
+    let subop_keys = ExprSet()
     let subop_vals : Array[Array[Array[@core.Expr]]] = []
     fn subops_add(k : @core.Expr, s : Array[@core.Expr]) {
       let i = subop_keys.add(k)

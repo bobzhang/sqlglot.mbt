@@ -24,9 +24,9 @@ pub struct Plan {
   ctes : @core.Expr?
   root : Step
 }
+pub fn Plan::Plan(@core.Expr) -> Self raise @core.SqlglotError
 pub fn Plan::dag(Self) -> Array[(Step, Array[Step])]
 pub fn Plan::leaves(Self) -> Array[Step]
-pub fn Plan::new(@core.Expr) -> Self raise @core.SqlglotError
 pub fn Plan::to_string(Self) -> String
 
 pub struct Step {

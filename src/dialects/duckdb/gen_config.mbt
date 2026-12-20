@@ -183,7 +183,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     (@core.TokenType::DSTAR, @core.Kind::Pow),
   ])
   c.functions_with_aliased_args = @set.Set::from_array(["STRUCT", "STRUCT_PACK"])
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -445,7 +445,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
   ])
   c.map_keys_are_arbitrary_expressions = true
   c.pivot_column_naming = "agg_name_if_aliased_or_multiple"
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,

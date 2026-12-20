@@ -463,7 +463,7 @@ pub fn func_(
     None => base_dialect()
   }
   match d.parser_fns.functions.get(py_upper(name)) {
-    Some(constructor_) => constructor_(args, Parser::new(d))
+    Some(constructor_) => constructor_(args, Parser(d))
     None => mk(Anonymous, [("this", name), ("expressions", args)])
   }
 }

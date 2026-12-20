@@ -65,7 +65,7 @@ fn run_call(key : String) -> String raise {
   let schema = match call.get("schema") {
     Some(Object(_) as j) =>
       match @optimizer.SchemaNode::from_json(j) {
-        Dict(m) => Some(@optimizer.MappingSchema::new(schema=m, dialect?))
+        Dict(m) => Some(@optimizer.MappingSchema(schema=m, dialect?))
         _ => None
       }
     _ => None

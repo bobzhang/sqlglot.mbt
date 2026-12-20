@@ -281,7 +281,7 @@ fn apply_dialect_config(c : @core.DialectConfig) -> Unit {
 
 ///|
 fn apply_parser_config(c : @core.ParserConfig) -> Unit {
-  c.alias_tokens = @core.TokenSet::new([
+  c.alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -550,7 +550,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::YEAR,
   ])
   c.colon_is_variant_extract = true
-  c.colon_placeholder_tokens = @core.TokenSet::new([
+  c.colon_placeholder_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -821,7 +821,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.creatables = @core.TokenSet::new([
+  c.creatables = @core.TokenSet([
     @core.TokenType::COLUMN,
     @core.TokenType::CONSTRAINT,
     @core.TokenType::DATABASE,
@@ -856,7 +856,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::WAREHOUSE,
   ])
   c.default_sampling_method = Some("BERNOULLI")
-  c.func_tokens = @core.TokenSet::new([
+  c.func_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANY,
@@ -1036,7 +1036,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::YEAR,
   ])
   c.identify_pivot_strings = true
-  c.id_var_tokens = @core.TokenSet::new([
+  c.id_var_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -1307,7 +1307,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::YEAR,
   ])
   c.json_extract_requires_json_expression = true
-  c.nested_type_tokens = @core.TokenSet::new([
+  c.nested_type_tokens = @core.TokenSet([
     @core.TokenType::ARRAY,
     @core.TokenType::FILE,
     @core.TokenType::LIST,
@@ -1330,7 +1330,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     (@core.TokenType::LOCALTIME, @core.Kind::Localtime),
     (@core.TokenType::LOCALTIMESTAMP, @core.Kind::Localtimestamp),
   ])
-  c.struct_type_tokens = @core.TokenSet::new([
+  c.struct_type_tokens = @core.TokenSet([
     @core.TokenType::FILE,
     @core.TokenType::NESTED,
     @core.TokenType::OBJECT,
@@ -1338,7 +1338,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::UNION,
   ])
   c.supports_nth_value_from_modifier = true
-  c.table_alias_tokens = @core.TokenSet::new([
+  c.table_alias_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ALL,
     @core.TokenType::ANALYZE,
@@ -1600,7 +1600,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::XML,
     @core.TokenType::YEAR,
   ])
-  c.timestamps = @core.TokenSet::new([
+  c.timestamps = @core.TokenSet([
     @core.TokenType::TIMESTAMP,
     @core.TokenType::TIMESTAMPLTZ,
     @core.TokenType::TIMESTAMPNTZ,
@@ -1608,7 +1608,7 @@ fn apply_parser_config(c : @core.ParserConfig) -> Unit {
     @core.TokenType::TIMETZ,
   ])
   c.typed_lambda_args = true
-  c.type_tokens = @core.TokenSet::new([
+  c.type_tokens = @core.TokenSet([
     @core.TokenType::AGGREGATEFUNCTION,
     @core.TokenType::ARRAY,
     @core.TokenType::BIGDECIMAL,

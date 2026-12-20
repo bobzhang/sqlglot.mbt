@@ -110,7 +110,7 @@ pub(all) struct ParserHooks {
 }
 
 ///|
-pub fn ParserHooks::new() -> ParserHooks {
+pub fn ParserHooks::ParserHooks() -> ParserHooks {
   {
     negate_range: None,
     parse_alias: None,

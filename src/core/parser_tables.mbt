@@ -1300,9 +1300,9 @@ pub fn base_parser_fns() -> ParserFns {
     type_converters: Map([]),
     pipe_syntax_transform_parsers: pipe,
     analyze_expression_parsers,
-    hooks: ParserHooks::new(),
-    show_trie: WordTrie::new(),
-    set_trie: WordTrie::new(),
+    hooks: ParserHooks(),
+    show_trie: WordTrie(),
+    set_trie: WordTrie(),
   }
 }
 

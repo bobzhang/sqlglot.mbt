@@ -256,12 +256,7 @@ fn configure_parser(d : @core.Dialect) -> Unit {
 }
 
 ///|
-let arg_mode_tokens : @core.TokenSet = @core.TokenSet::new([
-  IN,
-  OUT,
-  INOUT,
-  VARIADIC,
-])
+let arg_mode_tokens : @core.TokenSet = @core.TokenSet([IN, OUT, INOUT, VARIADIC])
 
 ///|
 /// Parse PostgreSQL function parameter mode (IN, OUT, INOUT, VARIADIC).
