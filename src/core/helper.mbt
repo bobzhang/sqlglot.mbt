@@ -329,7 +329,7 @@ pub fn substr(s : String, start : Int32, end : Int32) -> String {
 ///|
 fn has_surrogates(s : String) -> Bool {
   for i in 0..<s.length() {
-    let u = s.code_unit_at(i).to_int()
+    let u = s[i].to_int()
     if u >= 0xD800 && u <= 0xDFFF {
       return true
     }
@@ -349,12 +349,12 @@ pub fn code_point_offsets(s : String) -> Array[Int32] {
   let n = s.length()
   while i < n {
     out.push(i)
-    let u = s.code_unit_at(i).to_int()
+    let u = s[i].to_int()
     let pair = u >= 0xD800 &&
       u <= 0xDBFF &&
       i + 1 < n &&
-      s.code_unit_at(i + 1).to_int() >= 0xDC00 &&
-      s.code_unit_at(i + 1).to_int() <= 0xDFFF
+      s[i + 1].to_int() >= 0xDC00 &&
+      s[i + 1].to_int() <= 0xDFFF
     i += if pair { 2 } else { 1 }
   }
   out.push(n)
