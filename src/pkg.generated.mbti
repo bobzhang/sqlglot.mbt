@@ -121,12 +121,6 @@ pub(all) enum Identify {
   Safe
   Unsafe
 }
-#deprecated
-pub fn Identify::equal(Self, Self) -> Bool
-#deprecated
-pub fn Identify::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn Identify::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum NormalizeFunctions {
@@ -134,12 +128,6 @@ pub(all) enum NormalizeFunctions {
   Lower
   Keep
 }
-#deprecated
-pub fn NormalizeFunctions::equal(Self, Self) -> Bool
-#deprecated
-pub fn NormalizeFunctions::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn NormalizeFunctions::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 pub using @core {type DType}

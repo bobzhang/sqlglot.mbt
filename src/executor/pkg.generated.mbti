@@ -157,11 +157,7 @@ pub(all) struct PyDate {
   month : Int32
   day : Int32
 }
-#deprecated
-pub fn PyDate::equal(Self, Self) -> Bool
 pub fn PyDate::isoformat(Self) -> String
-#deprecated
-pub fn PyDate::not_equal(Self, Self) -> Bool
 pub fn PyDate::repr(Self) -> String
 pub fn PyDate::toordinal(Self) -> Int64
 pub fn PyDate::weekday(Self) -> Int32
@@ -186,11 +182,7 @@ pub(all) struct PyTime {
   second : Int32
   microsecond : Int32
 }
-#deprecated
-pub fn PyTime::equal(Self, Self) -> Bool
 pub fn PyTime::isoformat(Self) -> String
-#deprecated
-pub fn PyTime::not_equal(Self, Self) -> Bool
 pub fn PyTime::repr(Self) -> String
 
 #derive(Eq)
@@ -199,11 +191,7 @@ pub(all) struct PyTimeDelta {
   seconds : Int32
   microseconds : Int32
 }
-#deprecated
-pub fn PyTimeDelta::equal(Self, Self) -> Bool
 pub fn PyTimeDelta::from_us(Int64) -> Self
-#deprecated
-pub fn PyTimeDelta::not_equal(Self, Self) -> Bool
 pub fn PyTimeDelta::py_str(Self) -> String
 pub fn PyTimeDelta::repr(Self) -> String
 pub fn PyTimeDelta::total_us(Self) -> Int64
@@ -252,8 +240,6 @@ pub fn Table::add_columns(Self, Array[String]) -> Unit
 pub fn Table::append(Self, Array[Value]) -> Unit raise PyException
 pub fn Table::get_row(Self, Int32) -> RowReader raise PyException
 pub fn Table::length(Self) -> Int32
-#deprecated
-pub fn Table::output(Self, &Logger) -> Unit
 pub fn Table::pop(Self) -> Unit
 pub fn Table::to_pylist(Self) -> Array[Array[(String, Value)]]
 pub fn Table::to_string(Self) -> String
@@ -303,13 +289,7 @@ pub(all) enum Value {
   ReaderV(Reader)
   RevKey(Value)
 }
-#deprecated
-pub fn Value::equal(Self, Self) -> Bool
 pub fn Value::is_null(Self) -> Bool
-#deprecated
-pub fn Value::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn Value::output(Self, &Logger) -> Unit
 pub fn Value::py_str(Self) -> String
 pub fn Value::repr(Self) -> String
 pub fn Value::to_string(Self) -> String

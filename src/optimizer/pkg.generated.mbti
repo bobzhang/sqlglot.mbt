@@ -339,12 +339,6 @@ pub(all) enum ScopeType {
   SetOperationScope
   UdtfScope
 }
-#deprecated
-pub fn ScopeType::equal(Self, Self) -> Bool
-#deprecated
-pub fn ScopeType::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn ScopeType::to_repr(Self) -> @debug.Repr
 
 pub struct Simplifier {
   dialect : @core.Dialect
