@@ -27,10 +27,6 @@ pub(all) struct ParseErrorInfo {
 }
 
 ///|
-#deprecated
-pub extend ParseErrorInfo with Debug::{to_repr}
-
-///|
 pub fn SqlglotError::message(self : SqlglotError) -> String {
   match self {
     TokenError(m, ..) => m
@@ -63,10 +59,6 @@ pub impl Show for SqlglotError with fn output(self, logger) {
 pub extend SqlglotError with Show::{to_string}
 
 ///|
-#deprecated
-pub extend SqlglotError with Show::{output}
-
-///|
 #derive(Eq, Debug)
 pub(all) enum ErrorLevel {
   Ignore
@@ -74,14 +66,6 @@ pub(all) enum ErrorLevel {
   Raise
   Immediate
 }
-
-///|
-#deprecated
-pub extend ErrorLevel with Eq::{not_equal, equal}
-
-///|
-#deprecated
-pub extend ErrorLevel with Debug::{to_repr}
 
 ///|
 /// Highlight a SQL string using ANSI codes at the given (inclusive) positions.

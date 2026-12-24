@@ -14,14 +14,6 @@ pub(all) enum TrieResult {
 }
 
 ///|
-#deprecated
-pub extend TrieResult with Eq::{not_equal, equal}
-
-///|
-#deprecated
-pub extend TrieResult with Debug::{to_repr}
-
-///|
 pub fn Trie::Trie() -> Trie {
   { children: Map([]), terminal: false, }
 }

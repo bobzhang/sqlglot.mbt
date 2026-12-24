@@ -21,14 +21,6 @@ pub(all) struct CliResult {
 }
 
 ///|
-#deprecated
-pub extend CliResult with Debug::{to_repr}
-
-///|
-#deprecated
-pub extend CliResult with Eq::{not_equal, equal}
-
-///|
 let prog : String = "sqlglot"
 
 ///|

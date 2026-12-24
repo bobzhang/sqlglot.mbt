@@ -9,10 +9,6 @@ pub(all) struct PyDate {
 }
 
 ///|
-#deprecated
-pub extend PyDate with Eq::{not_equal, equal}
-
-///|
 #derive(Eq)
 pub(all) struct PyTime {
   hour : Int32
@@ -20,10 +16,6 @@ pub(all) struct PyTime {
   second : Int32
   microsecond : Int32
 }
-
-///|
-#deprecated
-pub extend PyTime with Eq::{not_equal, equal}
 
 ///|
 /// A `datetime.datetime`; `tz` is the UTC offset in seconds of an aware datetime (only
@@ -42,10 +34,6 @@ pub(all) struct PyTimeDelta {
   seconds : Int32
   microseconds : Int32
 }
-
-///|
-#deprecated
-pub extend PyTimeDelta with Eq::{not_equal, equal}
 
 ///|
 let days_in_month_table : FixedArray[Int32] = [

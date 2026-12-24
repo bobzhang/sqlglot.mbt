@@ -782,8 +782,6 @@ pub(all) suberror SqlglotError {
   ValueError(String)
 }
 pub fn SqlglotError::message(Self) -> String
-#deprecated
-pub fn SqlglotError::output(Self, &Logger) -> Unit
 pub fn SqlglotError::to_string(Self) -> String
 pub impl Show for SqlglotError
 
@@ -941,35 +939,9 @@ pub(all) enum DType {
   YEAR
   TDIGEST
 }
-#deprecated
-pub fn DType::compare(Self, Self) -> Int32
-#deprecated
-pub fn DType::equal(Self, Self) -> Bool
-#deprecated
-pub fn DType::ge(Self, Self) -> Bool
-#deprecated
-pub fn DType::gt(Self, Self) -> Bool
-#deprecated
-pub fn DType::hash(Self) -> Int32
-#deprecated
-pub fn DType::hash_combine(Self, Hasher) -> Unit
 pub fn DType::id(Self) -> Int32
 pub fn DType::into_expr(Self) -> Expr
-#deprecated
-pub fn DType::into_py(Self) -> PyObj
-#deprecated
-pub fn DType::into_value(Self) -> Value?
-#deprecated
-pub fn DType::le(Self, Self) -> Bool
-#deprecated
-pub fn DType::lt(Self, Self) -> Bool
 pub fn DType::name(Self) -> String
-#deprecated
-pub fn DType::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn DType::output(Self, &Logger) -> Unit
-#deprecated
-pub fn DType::to_repr(Self) -> @debug.Repr
 pub fn DType::to_string(Self) -> String
 pub fn DType::value(Self) -> String
 pub impl IntoPy for DType
@@ -1001,8 +973,6 @@ pub fn Dialect::base() -> Self
 pub fn Dialect::can_quote(Self, Expr, identify? : String) -> Bool
 pub fn Dialect::can_quote_base(Self, Expr, identify? : String) -> Bool
 pub fn Dialect::case_sensitive(Self, String) -> Bool
-#deprecated
-pub fn Dialect::equal(Self, Self) -> Bool
 pub fn Dialect::finalize(Self) -> Self
 pub fn Dialect::format_time(Self, Expr?) -> Expr?
 pub fn Dialect::format_time_str(Self, String) -> Expr
@@ -1012,10 +982,6 @@ pub fn Dialect::get_or_raise(String) -> Self raise SqlglotError
 pub fn Dialect::instance(Self) -> Self
 pub fn Dialect::normalize_identifier(Self, Expr) -> Expr
 pub fn Dialect::normalize_identifier_base(Self, Expr) -> Expr
-#deprecated
-pub fn Dialect::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn Dialect::output(Self, &Logger) -> Unit
 pub fn Dialect::parse(Self, String, error_level? : ErrorLevel, error_message_context? : Int32, max_errors? : Int32, max_nodes? : Int32) -> Array[Expr?] raise SqlglotError
 pub fn Dialect::parse_into(Self, Array[Kind], String, error_level? : ErrorLevel, error_message_context? : Int32, max_errors? : Int32, max_nodes? : Int32, into_is_list? : Bool) -> Array[Expr?] raise SqlglotError
 pub fn Dialect::parser(Self, error_level? : ErrorLevel, error_message_context? : Int32, max_errors? : Int32, max_nodes? : Int32) -> Parser
@@ -1149,12 +1115,6 @@ pub(all) enum ErrorLevel {
   Raise
   Immediate
 }
-#deprecated
-pub fn ErrorLevel::equal(Self, Self) -> Bool
-#deprecated
-pub fn ErrorLevel::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn ErrorLevel::to_repr(Self) -> @debug.Repr
 
 pub struct Expr {
   kind : Kind
@@ -1179,8 +1139,6 @@ pub fn Expr::append(Self, String, &IntoValue) -> Unit
 pub fn Expr::apply(Self, (Self) -> Unit raise?) -> Self raise?
 pub fn Expr::arg(Self, String) -> Self?
 pub fn Expr::arg_keys(Self) -> Array[String]
-#deprecated
-pub fn Expr::arg_sql(Self, Generator) -> String? raise SqlglotError
 pub fn Expr::as_(Self, String, quoted? : Bool, copy? : Bool, table? : Array[String]) -> Self
 pub fn Expr::asc(Self, nulls_first? : Bool) -> Self
 pub fn Expr::assert_is(Self, Kind) -> Self raise SqlglotError
@@ -1228,16 +1186,10 @@ pub fn[T : IntoPy] Expr::gt(Self, T) -> Self raise SqlglotError
 pub fn Expr::has(Self, String) -> Bool
 pub fn Expr::has_key(Self, String) -> Bool
 pub fn Expr::hash(Self) -> Int32
-#deprecated
-pub fn Expr::hash_combine(Self, Hasher) -> Unit
 pub fn[T : IntoPy] Expr::having_(Self, Array[T], append? : Bool, dialect? : Dialect, copy? : Bool) -> Self raise SqlglotError
 pub fn[T : IntoPy] Expr::hint(Self, Array[T], dialect? : Dialect, copy? : Bool) -> Self raise SqlglotError
 pub fn[T : IntoPy] Expr::ilike(Self, T) -> Self raise SqlglotError
 pub fn[T : IntoPy] Expr::intersect_(Self, T, distinct? : Bool, dialect? : Dialect, copy? : Bool) -> Self raise SqlglotError
-#deprecated
-pub fn Expr::into_py(Self) -> PyObj
-#deprecated
-pub fn Expr::into_value(Self) -> Value?
 pub fn Expr::invert(Self) -> Self raise SqlglotError
 pub fn[T : IntoPy] Expr::is__(Self, T) -> Self raise SqlglotError
 pub fn Expr::is_int(Self) -> Bool
@@ -1271,8 +1223,6 @@ pub fn Expr::named_selects(Self) -> Array[String]
 pub fn Expr::neg(Self) -> Self
 pub fn[T : IntoPy] Expr::neq(Self, T) -> Self raise SqlglotError
 pub fn Expr::not_(Self, copy? : Bool) -> Self raise SqlglotError
-#deprecated
-pub fn Expr::not_equal(Self, Self) -> Bool
 pub fn[T : IntoPy] Expr::offset_(Self, T, dialect? : Dialect, copy? : Bool) -> Self raise SqlglotError
 pub fn[T : IntoPy] Expr::on(Self, Array[T], append? : Bool, dialect? : Dialect, copy? : Bool) -> Self raise SqlglotError
 pub fn[T : IntoPy] Expr::or_(Self, Array[T], dialect? : Dialect, copy? : Bool, wrap? : Bool) -> Self raise SqlglotError
@@ -3118,13 +3068,7 @@ pub(all) enum Kind {
 }
 pub fn Kind::arg_types(Self) -> FixedArray[(String, Bool)]
 pub fn Kind::class_path(Self) -> String
-#deprecated
-pub fn Kind::equal(Self, Self) -> Bool
 pub fn Kind::has_arg(Self, String) -> Bool
-#deprecated
-pub fn Kind::hash(Self) -> Int32
-#deprecated
-pub fn Kind::hash_combine(Self, Hasher) -> Unit
 pub fn Kind::hash_raw_args(Self) -> Bool
 pub fn Kind::id(Self) -> Int32
 pub fn Kind::is_a(Self, Self) -> Bool
@@ -3138,10 +3082,6 @@ pub fn Kind::is_var_len_args(Self) -> Bool
 pub fn Kind::key(Self) -> String
 pub fn Kind::module_name(Self) -> String
 pub fn Kind::name(Self) -> String
-#deprecated
-pub fn Kind::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn Kind::output(Self, &Logger) -> Unit
 pub fn Kind::owner_alias(Self) -> Self?
 pub fn Kind::owner_alias_or_name(Self) -> Self?
 pub fn Kind::owner_catalog(Self) -> Self?
@@ -3183,16 +3123,6 @@ pub(all) enum NormalizationStrategy {
   CaseInsensitive
   CaseInsensitiveUppercase
 }
-#deprecated
-pub fn NormalizationStrategy::equal(Self, Self) -> Bool
-#deprecated
-pub fn NormalizationStrategy::hash(Self) -> Int32
-#deprecated
-pub fn NormalizationStrategy::hash_combine(Self, Hasher) -> Unit
-#deprecated
-pub fn NormalizationStrategy::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn NormalizationStrategy::to_repr(Self) -> @debug.Repr
 
 pub(all) struct NumericEscape {
   base : Int32
@@ -3211,8 +3141,6 @@ pub(all) struct ParseErrorInfo {
   end_context : String
   into_expression : String?
 }
-#deprecated
-pub fn ParseErrorInfo::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Parser {
   dialect : Dialect
@@ -4016,16 +3944,6 @@ pub(all) enum PropertiesLocation {
   PostIndex
   Unsupported
 }
-#deprecated
-pub fn PropertiesLocation::equal(Self, Self) -> Bool
-#deprecated
-pub fn PropertiesLocation::hash(Self) -> Int32
-#deprecated
-pub fn PropertiesLocation::hash_combine(Self, Hasher) -> Unit
-#deprecated
-pub fn PropertiesLocation::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn PropertiesLocation::to_repr(Self) -> @debug.Repr
 
 #derive(Eq)
 pub(all) enum PyObj {
@@ -4045,12 +3963,6 @@ pub(all) enum PyObj {
   PyTime(hour~ : Int32, minute~ : Int32, second~ : Int32, microsecond~ : Int32)
   PyDateTime(year~ : Int32, month~ : Int32, day~ : Int32, hour~ : Int32, minute~ : Int32, second~ : Int32, microsecond~ : Int32, tz~ : (String, Int32)?)
 }
-#deprecated
-pub fn PyObj::equal(Self, Self) -> Bool
-#deprecated
-pub fn PyObj::into_py(Self) -> Self
-#deprecated
-pub fn PyObj::not_equal(Self, Self) -> Bool
 pub fn PyObj::py_repr(Self) -> String
 pub fn PyObj::py_str(Self) -> String
 pub fn PyObj::truthy(Self) -> Bool
@@ -4066,12 +3978,6 @@ pub(all) enum StrOrBool {
   S(String)
   B(Bool)
 }
-#deprecated
-pub fn StrOrBool::equal(Self, Self) -> Bool
-#deprecated
-pub fn StrOrBool::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn StrOrBool::to_repr(Self) -> @debug.Repr
 
 pub(all) struct TableArgs {
   schema : Bool
@@ -4096,8 +4002,6 @@ pub fn Token::Token(TokenType, String, line? : Int32, col? : Int32, start? : Int
 pub fn Token::identifier(String) -> Self
 pub fn Token::number(Int32) -> Self
 pub fn Token::ok(Self) -> Bool
-#deprecated
-pub fn Token::output(Self, &Logger) -> Unit
 pub fn Token::string(String) -> Self
 pub fn Token::to_string(Self) -> String
 pub fn Token::var_(String) -> Self
@@ -4564,28 +4468,8 @@ pub(all) enum TokenType {
   HIVE_TOKEN_STREAM
   SENTINEL
 }
-#deprecated
-pub fn TokenType::compare(Self, Self) -> Int32
-#deprecated
-pub fn TokenType::equal(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::ge(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::gt(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::hash(Self) -> Int32
-#deprecated
-pub fn TokenType::hash_combine(Self, Hasher) -> Unit
 pub fn TokenType::id(Self) -> Int32
-#deprecated
-pub fn TokenType::le(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::lt(Self, Self) -> Bool
 pub fn TokenType::name(Self) -> String
-#deprecated
-pub fn TokenType::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn TokenType::output(Self, &Logger) -> Unit
 pub fn TokenType::to_string(Self) -> String
 pub impl Show for TokenType
 
@@ -4669,12 +4553,6 @@ pub(all) enum TrieResult {
   Prefix
   Exists
 }
-#deprecated
-pub fn TrieResult::equal(Self, Self) -> Bool
-#deprecated
-pub fn TrieResult::not_equal(Self, Self) -> Bool
-#deprecated
-pub fn TrieResult::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Value {
   Node(Expr)
@@ -4684,12 +4562,8 @@ pub(all) enum Value {
   Int(Int64)
   DT(DType)
 }
-#deprecated
-pub fn Value::arg_sql(Self, Generator) -> String? raise SqlglotError
 pub fn Value::as_node(Self) -> Expr?
 pub fn Value::as_str(Self) -> String?
-#deprecated
-pub fn Value::into_value(Self) -> Self?
 pub fn Value::truthy(Self) -> Bool
 pub impl IntoValue for Value
 pub impl SqlArg for Value
