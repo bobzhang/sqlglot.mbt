@@ -43,6 +43,6 @@ The model can emulate fixed single-inheritance chains, but copying tables alone 
    SQLite illustrates a subtler inheritance limitation: [its parser hook](../src/dialects/sqlite/parser.mbt:109) captures an arithmetic-token set, whereas Python reads `self.ARITHMETIC_TOKENS`. Its private concat helper is also statically called. SQLite’s direct-base calls are appropriate today, but this template loses child overrides. Freeze completed definitions, deep-copy mutable nested values where customization is supported, and route overridable data/helpers through the receiver.
 
 7. **P2 — Facade initialization does not register standalone dialect imports.**  
-   Registration exists only in [src/registry.mbt](../src/registry.mbt:4). Importing SQLite alone does not import that facade: `@sqlite.dialect()` works, but core name lookup cannot discover SQLite. Generate package-local registration in [the scaffold](../tools/gen_dialect_pkgs.py:54), or expose an explicit registration API and document that contract. Test a consumer importing only one dialect.
+   Registration exists only in [src/registry.mbt](../src/registry.mbt:4). Importing SQLite alone does not import that facade: `@sqlite.dialect()` works, but core name lookup cannot discover SQLite. Generate package-local registration in [the scaffold](../tools/gen_dialect_pkgs.mbtx), or expose an explicit registration API and document that contract. Test a consumer importing only one dialect.
 
 Review used source inspection and Python introspection; MoonBit execution was not validated in the read-only environment.
